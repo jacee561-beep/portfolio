@@ -1,5 +1,5 @@
 /* ============================================================
-   common.js — shared by index, podcasts and photography.
+   common.js — shared by every page.
    Load order on every page: (site-config) → manifest(s) → common → page.
 
    CSP NOTE: the live site's Content-Security-Policy (public/_headers)
@@ -230,19 +230,9 @@ function timecode(sec) {
 const durSec = (d) => String(d || "0").split(":").reduce((t, x) => t * 60 + (+x || 0), 0);
 const durTC = (d) => timecode(durSec(d));
 
-/* ---------- the room takes its colour from the footage ----------
-   Every piece carries `accent` (sampled from its poster by
-   tools/extract_colors.py). Pointing at a piece tints the page wash. */
-const ACCENTS = new Map(typeof REELS !== "undefined" ? REELS.map((r) => [r.id, r.accent]) : []);
-function setTint(r) {
-  const c = r && (r.accent || ACCENTS.get(r.id));
-  if (c) document.documentElement.style.setProperty("--tint", c);
-}
-document.addEventListener("pointerover", (e) => {
-  if (e.pointerType !== "mouse") return;
-  const host = e.target.closest && e.target.closest("[data-id]");
-  if (host && ACCENTS.get(host.dataset.id)) setTint({ id: host.dataset.id });
-});
+/* setTint: kept as a no-op so older page scripts still run. The page no
+   longer takes its colour from the footage (Dec 14 redesign). */
+function setTint() {}
 
 /* ---------- masonry ----------
    Deals items into N columns, shortest column first. Mixed aspect ratios

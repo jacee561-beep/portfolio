@@ -10,7 +10,7 @@ pods.forEach((r) => {
 const ordered = [...shows.entries()].sort((a, b) => b[1].length - a[1].length);
 const slug = (s) => "show-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-$("#count").textContent = `${pods.length} reels across ${shows.size} shows. Hover to preview, click to watch.`;
+$("#count").textContent = `${pods.length} reels across ${shows.size} shows. Point at a piece to preview it, click to watch.`;
 
 $("#jump").innerHTML = ordered.map(([client, list]) =>
   `<a class="chip" data-cat="podcast" href="#${slug(client)}">${esc(client)} <i>${list.length}</i></a>`).join("");
@@ -22,11 +22,9 @@ const tile = (r, i) => `
   <article class="tile" data-pack="${i}" data-ar="${ar(r)}" data-id="${r.id}" data-cat="podcast">
     <div class="media" data-ar="${ar(r)}">
       ${posterImg(r)}
-      <span class="safe" aria-hidden="true"></span>
-      ${r.dur ? `<span class="burn">${esc(durTC(r.dur))}</span>` : ""}
       <span class="play" aria-hidden="true"></span>
     </div>
-    <div class="tile-m"><span class="tile-c"><b>${esc(r.title)}</b></span></div>
+    <div class="tile-m"><b>${esc(r.title)}</b>${r.dur ? ` <span>${esc(r.dur)}</span>` : ""}</div>
   </article>`;
 const cols = (w) => (w >= 1100 ? 5 : w >= 760 ? 3 : 2);
 
@@ -40,7 +38,7 @@ function fill(shelf, list, all) {
 const wrap = $("#groups");
 wrap.innerHTML = ordered.map(([client, list]) => `
   <div class="shelf" id="${slug(client)}">
-    <div class="group-head rv">
+    <div class="group-head">
       <h2>${esc(client)}</h2>
       <span>${list.length} reel${list.length === 1 ? "" : "s"}</span>
     </div>

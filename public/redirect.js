@@ -5,7 +5,7 @@
   if (!h) return;
   var to = {
     work: "work.html", index: "work.html", dives: "work.html",
-    product: "case-the-unordinary-depot.html",
+    product: "work.html",
     local: "services.html", commission: "services.html",
     clients: "clients.html",
     studio: "about.html",

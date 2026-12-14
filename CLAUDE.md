@@ -34,8 +34,9 @@ git push
 
 Repo: **https://github.com/jacee561-beep/portfolio** (private, branch `main`)
 
-**Owner:** Jacob Gonzales (Khanna House Studios) — videographer, photographer, editor, motion
-designer. **He is not a developer.** Keep explanations plain, prefer things that just work, and
+**Owner:** Jacob Gonzales, trading as **Jacob Gonzales Studio** (Lake Worth, Palm Beach County, FL) —
+editor, motion designer, 3D animator. The site is his own business and fully separate from any employer:
+no employer name anywhere on it. **He is not a developer.** Keep explanations plain, prefer things that just work, and
 verify changes by actually running them rather than assuming.
 
 **What this is:** a plain static site — no build step, no framework, no npm. Open `index.html`
@@ -72,19 +73,19 @@ Contact. Nothing was removed from the library; every piece is on /work.
 
 | Page | What it is |
 |---|---|
-| `index.html` + `home.js` | Positioning line, reel monitor, 9 picks, services strip, 4 case studies, client names, call to action |
+| `index.html` + `home.js` | First-person line + real headshot, 6 featured pieces shown large (`FEATURED`), short offer, 4 case studies, client names, email |
 | `work.html` + `work.js` | Every piece + websites, filter by service (`?s=`), search (`?q=`), one client (`?client=`), Load more |
-| `services.html` + `services.js` | Six services: what each includes, "from" price, one example |
-| `case-<slug>.html` + `case.js` | Case studies: the job, what was made (counted from the manifest), every piece |
-| `about.html`, `contact.html` + `contact.js` | Bio + headshot; email and the slate brief (writes a mailto: link, posts nothing) |
+| `services.html` + `services.js` | Three services (editing & reels, motion & logo animation, 3D product) + a one-line web mention |
+| `case-<slug>.html` + `case.js` | Case studies: At a glance, the brief, what I did, the result (counted from the manifest), every piece. Retired: `case-super-fit-champs`, `case-the-unordinary-depot` = noindex redirects to /work |
+| `about.html`, `contact.html` + `contact.js` | First-person bio + headshot; email and a short form (writes a mailto: link, posts nothing) |
 | `shell.js` | Shared: phone menu, the work card (`cardHTML`) |
 | `redirect.js` | Old one-page links (`/#contact`, `/#work`, `/#c-podcast` ...) jump to the new pages |
-| `assets/studio.js` | **The choices:** `HOME_PICKS`, `SERVICES` + `SHOW_PRICES`, `WORK_FILTERS` + `serviceTags()`, `WEB_WORK`, `CASES` |
+| `assets/studio.js` | **The choices:** `FEATURED` (= `HOME_PICKS`), `SERVICES` + `SHOW_PRICES` + `WEB_LINE`, `WORK_FILTERS` + `serviceTags()`, `WEB_WORK` (empty), `CASES` |
 
 **Pages are written by `python tools/build_pages.py`** (reads the data files through `node
 tools/dump_data.js`). Edit `studio.js` or the builder, run it, commit the HTML. Shared header and
 footer are swapped into clients / podcasts / photography the same way. Cache version is `V` in the
-builder (`?v=40`). `script.js` (the old one-page home) was removed; it is in git history.
+builder (`?v=41`). Pieces with `hide: true` in the manifest never appear anywhere (home, work, cases, counts); the builder asserts every featured / cover id is shown. `script.js` (the old one-page home) was removed; it is in git history.
 
 ## Structure
 
@@ -200,36 +201,31 @@ Source archives live on his external drives (`F:` ~22 TB, `K:` ~3.7 TB) and his 
 
 ---
 
-## Design system — EDIT BAY (2026-10-01)
+## Design system — PLAIN PAPER (2026-12-14)
 
-Jacob: *"make it look less AI, add unique things."* The site is now dressed like the room the work is
-made in. Every colour is either a **SMPTE colour bar** or **sampled from the footage** (manifest
-`accent`, applied to `--tint` when you point at a piece). No invented gradients, glass, glow orbs,
-chrome objects or vaporwave grid — those were the "AI" tells and were all removed.
+Jacob: "the site looks like it was made by AI." The EDIT BAY look (SMPTE bars, REC light, header
+timecode, clapperboard slate, 35mm strip, credits roll, "End of reel", condensed all-caps display type,
+device mockups, six-card services grid, 3-step process block) was **all removed**. It is in git history.
 
-- Palette tokens at the top of `styles.css`: `--bar-white/yellow/cyan/green/magenta/red/blue`,
-  `--tally` (REC red). One bar per discipline: photo white, social yellow, podcast cyan, nonprofit
-  green, motion magenta, interviews red, corporate blue. The contents band is literally the bars,
-  in true SMPTE order, with the PLUGE row under them.
-- Type: Archivo **condensed** (`font-stretch: 66–75%`, weight 800, uppercase) for display — a
-  broadcast lower-third feel — and JetBrains Mono for timecode and labels.
-- Unique pieces: header **timecode** that scrubs through the total runtime of all 259 pieces as you
-  scroll; hero **program monitor** with a 5-clip bin (`MONITOR_BIN`), burn-in TC off the preview;
-  **35mm strip** with sprocket holes and amber edge codes; title-safe guides + TC burn-in on every
-  thumbnail on hover; commission rows as **timeline tracks** (V1–V6); clients as an **end-credits
-  roll**; contact form as a **clapperboard slate** (dated today); footer "End of reel".
-- The About photo is the **real** retouched headshot (`jacob-headshot-RETOUCHED-real.jpg`), not the
-  AI-generated one (`jacob-headshot.jpg`) — swap the `src` in `index.html` to go back.
+Now: a person's site, modelled on solo editor portfolios (Jamie Steedman was the main reference).
+- Warm paper `#f6f3ee`, ink `#1b1a18`, ONE accent deep blue `#1d4f6e` (tokens at the top of `styles.css`).
+  No gradients, glow, glass or colour sampled from footage (`setTint` is a no-op now).
+- Type: **Newsreader** (serif) for headings, **Public Sans** for text, 18 px body. Google Fonts only (CSP).
+- Home: one first-person sentence + the real headshot, 6 featured pieces large with client · length,
+  title and one line; a short "What I do"; 4 case studies; client names in one sentence; email.
+- Voice is first person, honest solo operator. **No on-location/filming claims, no invented clients,
+  numbers, testimonials, awards, team or years.** Case "result" lines are counted from the manifest.
+- Vertical pieces sit in a 16:9 card on the plain frame colour (no blurred fill).
+- `share.jpg` and the icons were redrawn plain (Pillow, Georgia) to match.
 
 **Jacob asked for each of these to go — never reintroduce:** custom cursor, RGB-split headline
-glitch, preloader/intro screen, hero reel rotation, headline reveal animation, orange accent.
-
----
+glitch, preloader/intro screen, hero reel rotation, headline reveal animation, orange accent,
+and now the film-UI set above.
 
 ## Gotchas
 
-- **Cache busting.** CSS/JS are referenced with `?v=36` (as of 2026-10-01). If you edit
-  `public/styles.css` or any `.js`, bump it in **all three** HTML files, or browsers serve a stale copy.
+- **Cache busting.** CSS/JS are referenced with `?v=41` (as of 2026-12-14). Bump `V` in
+  `tools/build_pages.py` and rebuild after any CSS/JS edit, or browsers serve a stale copy.
 - **No inline `style=""` — the live CSP blocks it.** `public/_headers` sets `style-src 'self'`, which
   silently drops every inline style attribute, *including ones written via `innerHTML`*. That broke
   every aspect ratio on the live site until 2026-09-29 (all cards fell back to 9:16). Put per-item

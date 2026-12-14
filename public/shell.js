@@ -1,7 +1,7 @@
 /* ============================================================
    shell.js — shared by every page, loaded right after common.js.
-   The phone menu, aspect ratios, and the work card used on the home
-   page, /work, /services and the case studies.
+   The phone menu, aspect ratios, and the work card used on /work
+   and the case studies.
    ============================================================ */
 
 /* ---------- phone menu: <details class="menu"> in the header ---------- */
@@ -29,10 +29,11 @@ function cardHTML(r) {
   const w = r.w || 1920, h = r.h || 1080;
   const src = thumbSrc(r.id);
   const did = typeof didLine === "function" ? didLine(r) : r.blurb;
+  const meta = [r.client, r.dur].filter(Boolean).map(esc).join(" · ");
   return `<li class="wc${tall ? " tall" : ""}">
     <button type="button" class="wc-btn" data-id="${esc(r.id)}">
-      <span class="media">${tall ? `<img class="fill" src="${src}" alt="" loading="lazy" decoding="async" />` : ""}<img class="shot" src="${src}" data-poster="${esc(r.id)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" /><span class="play" aria-hidden="true"></span>${r.dur ? `<span class="wc-tc">${esc(r.dur)}</span>` : ""}</span>
-      <span class="wc-client">${esc(r.client)}</span>
+      <span class="media"><img class="shot" src="${src}" data-poster="${esc(r.id)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" /><span class="play" aria-hidden="true"></span></span>
+      <span class="wc-client">${meta}</span>
       <span class="wc-t"><span class="sr-only">Watch: </span>${esc(r.title)}</span>
       ${did ? `<span class="wc-did">${esc(did)}</span>` : ""}
     </button>
@@ -41,7 +42,7 @@ function cardHTML(r) {
 function webCardHTML(w) {
   return `<li class="wc web">
     <a class="wc-btn" href="${esc(w.url)}" target="_blank" rel="noopener">
-      <span class="media"><img class="shot" src="${esc(w.img)}" alt="" width="960" height="600" loading="lazy" decoding="async" /><span class="wc-tc">Website</span></span>
+      <span class="media"><img class="shot" src="${esc(w.img)}" alt="" width="960" height="600" loading="lazy" decoding="async" /></span>
       <span class="wc-client">${esc(w.client)}</span>
       <span class="wc-t">${esc(w.title)}<span class="sr-only"> (opens the live site in a new tab)</span></span>
       <span class="wc-did">${esc(w.did)} <span class="wc-url" aria-hidden="true">${esc(w.url.replace("https://", ""))} ↗</span></span>

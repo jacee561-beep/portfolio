@@ -16,7 +16,7 @@ $("#jump").innerHTML = [...sessions.entries()].map(([client, list]) =>
 const wrap = $("#groups");
 wrap.innerHTML = [...sessions.entries()].map(([client, list]) => `
   <div class="shelf" id="${slug(client)}">
-    <div class="group-head rv">
+    <div class="group-head">
       <h2>${esc(client)}</h2>
       <span>${esc(list[0].title)}</span>
     </div>

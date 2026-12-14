@@ -12,7 +12,7 @@ const src = [
 ].join("\n;\n");
 const out = new Function(src + `
 ;return {
-  SITE, CATEGORIES, PHOTOS, HOME_PICKS, SERVICES, WORK_FILTERS, WEB_WORK, CASES, SHOW_PRICES,
+  SITE, CATEGORIES, PHOTOS, HOME_PICKS, FEATURED, SERVICES, WEB_LINE, WORK_FILTERS, WEB_WORK, CASES, SHOW_PRICES,
   HOME_CLIENT_SKIP: [...HOME_CLIENT_SKIP],
   REELS: REELS.filter((r) => !r.hide).map((r) => Object.assign({}, r, { tags: [...serviceTags(r)], did: didLine(r) })),
 };`)();

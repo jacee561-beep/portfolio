@@ -1,5 +1,5 @@
 /* ============================================================
-   contact.js — the brief on /contact.
+   contact.js — the short form on /contact.
    Nothing is posted anywhere: the form only writes a mailto: link that
    opens the visitor's own email app (the site CSP blocks form posts).
    ============================================================ */
@@ -24,12 +24,12 @@
   const compose = () => {
     const label = what.options[what.selectedIndex].text;
     const lines = [
-      `Service: ${label}`, `Timing: ${$("#bWhen").value}`, `Budget: ${$("#bBudget").value}`,
+      `What I need: ${label}`, `When: ${$("#bWhen").value}`, `Budget: ${$("#bBudget").value}`,
       `From: ${$("#bName").value || "(name)"}`, "",
       $("#bMsg").value || "",
     ];
     const body = encodeURIComponent(lines.join("\n").slice(0, 1200));
-    send.href = `mailto:${SITE.email}?subject=${encodeURIComponent("New project — " + label)}&body=${body}`;
+    send.href = `mailto:${SITE.email}?subject=${encodeURIComponent("New project: " + label)}&body=${body}`;
   };
   $$("#brief select, #brief input, #brief textarea").forEach((el) => {
     el.addEventListener("input", compose);
@@ -38,7 +38,4 @@
   // Enter in a field must not submit the form (the CSP blocks form posts anyway)
   $("#brief").addEventListener("submit", (e) => { e.preventDefault(); compose(); send.click(); });
   compose();
-
-  const d = new Date();
-  $("#slateDate").textContent = `${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}.${String(d.getFullYear()).slice(2)}`;
 })();
