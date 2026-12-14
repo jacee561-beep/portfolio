@@ -109,7 +109,7 @@ const CASES = [
     title: "HONA Awards",
     kicker: "Nonprofit awards night",
     clients: ["HONA Awards", "HONA"],
-    cover: "m-277-hona-2026-hona-2026-recap-final-v6c-4k",
+    cover: "hona-recap",
   },
   {
     slug: "sparked",

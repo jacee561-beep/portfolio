@@ -1739,7 +1739,7 @@ const REELS = [
     id: "m-278-hona-2026-ite-nominee",
     category: "nonprofit",
     client: "HONA Awards",
-    title: "Ite Nominee",
+    title: "Nominee Film: ITE",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#8f604b", w: 1280, h: 720, dur: "1:32"
@@ -1757,7 +1757,7 @@ const REELS = [
     id: "m-280-hona-2026-ithink-sponsor",
     category: "nonprofit",
     client: "HONA Awards",
-    title: "Ithink Sponsor",
+    title: "Sponsor Spot: iThink",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#86585f", w: 1280, h: 720, dur: "0:58"
@@ -1820,7 +1820,7 @@ const REELS = [
     id: "m-296-insight-interview-8-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education reel 1",
+    title: "inSIGHT Education Reel 1",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#7a744d", w: 1280, h: 720, dur: "0:28"
@@ -1829,7 +1829,7 @@ const REELS = [
     id: "m-297-insight-interview-7-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education reel 2",
+    title: "inSIGHT Education Reel 2",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#6d5d41", w: 1280, h: 720, dur: "0:56"
@@ -1838,7 +1838,7 @@ const REELS = [
     id: "m-298-insight-interview-6-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education reel 3",
+    title: "inSIGHT Education Reel 3",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#605c3b", w: 1280, h: 720, dur: "2:36"
@@ -1847,7 +1847,7 @@ const REELS = [
     id: "m-299-insight-interview-4-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education reel 4",
+    title: "inSIGHT Education Reel 4",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#6e7949", w: 1280, h: 720, dur: "1:48"
@@ -1856,7 +1856,7 @@ const REELS = [
     id: "m-300-insight-interview-3-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education reel 5",
+    title: "inSIGHT Education Reel 5",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#696b43", w: 1280, h: 720, dur: "2:32"
@@ -1865,7 +1865,7 @@ const REELS = [
     id: "m-301-insight-interview-2-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education reel 6",
+    title: "inSIGHT Education Reel 6",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#74774a", w: 1280, h: 720, dur: "0:45"
