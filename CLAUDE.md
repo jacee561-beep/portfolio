@@ -64,6 +64,28 @@ conversation.
 
 ---
 
+## Site paths (Dec 14, 2026 restructure): read this before editing pages
+
+Jacob: "right now it's just a bunch of content uploaded that has no pathways to it." The one long
+home page was split into real pages with a clear path: Home -> Work / Services / Case studies ->
+Contact. Nothing was removed from the library; every piece is on /work.
+
+| Page | What it is |
+|---|---|
+| `index.html` + `home.js` | Positioning line, reel monitor, 9 picks, services strip, 4 case studies, client names, call to action |
+| `work.html` + `work.js` | Every piece + websites, filter by service (`?s=`), search (`?q=`), one client (`?client=`), Load more |
+| `services.html` + `services.js` | Six services: what each includes, "from" price, one example |
+| `case-<slug>.html` + `case.js` | Case studies: the job, what was made (counted from the manifest), every piece |
+| `about.html`, `contact.html` + `contact.js` | Bio + headshot; email and the slate brief (writes a mailto: link, posts nothing) |
+| `shell.js` | Shared: phone menu, the work card (`cardHTML`) |
+| `redirect.js` | Old one-page links (`/#contact`, `/#work`, `/#c-podcast` ...) jump to the new pages |
+| `assets/studio.js` | **The choices:** `HOME_PICKS`, `SERVICES` + `SHOW_PRICES`, `WORK_FILTERS` + `serviceTags()`, `WEB_WORK`, `CASES` |
+
+**Pages are written by `python tools/build_pages.py`** (reads the data files through `node
+tools/dump_data.js`). Edit `studio.js` or the builder, run it, commit the HTML. Shared header and
+footer are swapped into clients / podcasts / photography the same way. Cache version is `V` in the
+builder (`?v=40`). `script.js` (the old one-page home) was removed; it is in git history.
+
 ## Structure
 
 | Path | Purpose |
