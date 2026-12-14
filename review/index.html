@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio review: what can be shown</title>
+<style>
+:root{--bg:#111;--card:#1b1b1b;--fg:#eee;--mut:#999;--ok:#2e9d5b;--no:#b3392f}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#000;padding:12px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #333}
+header b{font-size:17px}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;padding:7px 12px}
+.save{background:#fff;color:#000;font-weight:600}
+#status{color:var(--mut)}
+main{padding:12px 16px 80px;max-width:1400px;margin:auto}
+.client{background:var(--card);border-radius:10px;margin:14px 0;padding:12px}
+.chead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chead h2{font-size:17px;margin:0;flex:1;min-width:180px}
+.tog{min-width:92px;font-weight:600;color:#fff}
+.tog.show{background:var(--ok)} .tog.hide{background:var(--no)}
+.note{color:#f5c26b;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.p{position:relative;border-radius:8px;overflow:hidden;background:#000;outline:3px solid transparent}
+.p.hid{outline-color:var(--no);opacity:.45}
+.p img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}
+.p .t{font-size:12px;padding:5px 7px 30px;color:#ccc}
+.p button{position:absolute;bottom:6px;left:6px;right:6px;padding:4px;font-size:12px}
+dialog{background:#000;border:0;padding:0;max-width:92vw}
+dialog video{max-width:92vw;max-height:85vh;display:block}
+</style></head><body>
+<header><b>What can be shown on jacobgonzales.tv</b>
+<span>Green = shown, red = hidden. Click a client button to flip the whole client, or a piece to flip one. Click a picture to watch.</span>
+<button class="save" id="save">Save my choices</button><span id="status"></span></header>
+<main id="m"></main>
+<dialog id="dlg"><video id="vid" controls autoplay playsinline></video></dialog>
+<script src="../public/assets/manifest.js"></script>
+<script src="../tools/manifest-hidden.js"></script>
+<script>REELS.push(...HIDDEN_REELS);</script>
+<script>
+const MEDIA="https://media.jacobgonzales.tv";
+const isRemote=id=>id.startsWith("m-");
+const thumb=id=>isRemote(id)?`${MEDIA}/p/${encodeURIComponent(id.slice(2))}.jpg`:`../public/assets/thumbs/${id}.webp`;
+const video=id=>isRemote(id)?`${MEDIA}/v/${encodeURIComponent(id.slice(2))}.mp4`:`../public/assets/video/${id}.mp4`;
+// Starting suggestions (Jacob decides): the studio is separate from KHS.
+const PRE_HIDE_CLIENTS=new Set(["Khanna House Studios","Julie Khanna","Dr. Jiveh"]);
+const PRE_HIDE_IDS=new Set(["depot-reel-bells"]);
+const NOTES={"Khanna House Studios":"KHS name: studio is separate from KHS","Julie Khanna":"KHS owner","Dr. Jiveh":"current logo client","Tithing Tree":"one piece may be stock footage (Envato) - check","The Unordinary Depot":"bells reel hidden (Jacob: no)"};
+let state={};
+const byClient={};
+for(const r of REELS){(byClient[r.client||"(no client)"] ||= []).push(r);}
+for(const [c,list] of Object.entries(byClient)) for(const r of list)
+  state[r.id]=!(PRE_HIDE_CLIENTS.has(c)||PRE_HIDE_IDS.has(r.id)||/grocery|utc/i.test(r.title));
+fetch("decisions.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.pieces)Object.assign(state,d.pieces);render();}).catch(render);
+function render(){
+  const m=document.getElementById("m");m.textContent="";
+  for(const [c,list] of Object.entries(byClient).sort((a,b)=>b[1].length-a[1].length)){
+    const box=document.createElement("section");box.className="client";
+    const shown=list.filter(r=>state[r.id]).length;
+    const h=document.createElement("div");h.className="chead";
+    const h2=document.createElement("h2");h2.textContent=`${c} (${shown}/${list.length} shown)`;
+    const t=document.createElement("button");const all=shown>0;
+    t.className="tog "+(all?"show":"hide");t.textContent=all?"Shown":"Hidden";
+    t.onclick=()=>{list.forEach(r=>state[r.id]=!all);render();};
+    h.append(h2,t);
+    if(NOTES[c]){const n=document.createElement("span");n.className="note";n.textContent=NOTES[c];h.append(n);}
+    const g=document.createElement("div");g.className="grid";
+    for(const r of list){
+      const p=document.createElement("div");p.className="p"+(state[r.id]?"":" hid");
+      const im=document.createElement("img");im.loading="lazy";im.src=thumb(r.id);im.alt=r.title;
+      im.onclick=()=>{const v=document.getElementById("vid");v.src=video(r.id);document.getElementById("dlg").showModal();};
+      const tt=document.createElement("div");tt.className="t";tt.textContent=r.title;
+      const b=document.createElement("button");b.textContent=state[r.id]?"Hide this":"Show this";
+      b.style.background=state[r.id]?"#333":"#2e9d5b";b.style.color="#fff";
+      b.onclick=()=>{state[r.id]=!state[r.id];render();};
+      p.append(im,tt,b);g.append(p);
+    }
+    box.append(h,g);m.append(box);
+  }
+  const n=Object.values(state).filter(Boolean).length;
+  document.getElementById("status").textContent=`${n} of ${REELS.length} pieces shown`;
+}
+document.getElementById("dlg").onclick=e=>{if(e.target.id==="dlg"){document.getElementById("vid").pause();e.target.close();}};
+document.getElementById("save").onclick=async()=>{
+  const s=document.getElementById("status");
+  try{const r=await fetch("/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({saved:new Date().toISOString(),pieces:state})});
+    s.textContent=r.ok?"Saved. Tell Jarvis you're done.":"Save failed";}catch(e){s.textContent="Save failed: "+e;}
+};
+</script></body></html>
