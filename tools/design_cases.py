@@ -1,5 +1,5 @@
 """Words and pictures for the design case pages (case-<slug>.html). build_pages.py turns these into pages.
-Blocks: ("full", image, alt) · ("duo", image, alt, image, alt) · ("text", heading, paragraphs...) · ("video", id, alt, caption)
+Blocks: ("full", image, alt) · ("duo", image, alt, image, alt) · ("text", heading, paragraphs...) · ("video", id, alt, caption) · ("film", name, width, height, alt, caption) = assets/video/<name>.mp4 + assets/posters/<name>.jpg
         ("list", heading, items...) · ("link", label, href).  Images are assets/design/<name>.webp (2400) with a -dark.webp (1440) copy.
 State only what is true. Jiveh: the client said yes to the portfolio by email, Dec 21 2026. Practice brands are always called practice."""
 CASES = [
@@ -37,6 +37,24 @@ CASES = [
    ("text", "Hear it first", "Nobody buys a horn they can't hear. Horn Yard is a small 3D game: pick a horn, pull the lever, and listen from the cab or from a mile down the track."),
    ("full", "site-horn-yard", "Horn Yard, a 3D browser game with a locomotive, a horn picker and a lever"),
    ("link", "Play Horn Yard", "https://yard.unordinarydepot.com"),
+  ]},
+ {"slug": "medical-dental", "title": "Medical and dental visuals", "kicker": "Speculative concepts: 3D films, clinic website, print and social", "cover": "med-implant-still", "practice": True,
+  "intro": "Some treatments are hard to explain with words. These are samples of how I explain a treatment: short 3D films for the waiting room and the website, and the pages and paper around them. Every practice here is made up.",
+  "glance": [("Client", "None, these are concepts"), ("Work", "3D animation, website, logos, print, social posts"), ("Year", "2026"), ("Patients shown", "None. No photos, scans or reviews")],
+  "blocks": [
+   ("text", "An implant in 14 seconds", "The implant is screwed into the jawbone. After healing the abutment goes on, then the crown. Each part is named the moment it arrives. The film loops, so it works on a lobby screen with no sound."),
+   ("film", "med-implant", 1920, 1080, "3D animation: a dental implant is screwed into the jawbone, then the abutment and the crown are added", "Speculative concept. Palm Crest Periodontics is a made-up practice. Tooth shapes adapted from BodyParts3D, © The Database Center for Life Science, CC Attribution 4.0 International."),
+   ("text", "Six months in 15 seconds", "Crooked teeth line up while a bar runs from week 1 to month 6, with a mark for every new tray. The words on screen say it plainly: an example, and results vary."),
+   ("film", "med-aligner", 1080, 1080, "3D animation: a clear aligner comes down and crowded front teeth slowly line up", "Speculative concept. Harborlight Dental Studio is a made-up practice. Illustrative example only, individual results vary. Tooth shapes adapted from BodyParts3D, © The Database Center for Life Science, CC Attribution 4.0 International."),
+   ("text", "For the people who make the tools", "A torque driver comes apart so a sales team can show what is inside. Then it goes back together and ends on three steps for using it."),
+   ("film", "med-driver", 1920, 1080, "3D animation: a surgical torque driver opens into named parts and closes again", "Speculative concept. Tarnwell Instruments is a made-up company and product."),
+   ("text", "A page that answers first", "What goes in, how long it takes, what it costs. Then the form. The film sits at the top, and the page asks patients not to send health details."),
+   ("full", "med-landing", "The Palm Crest website on a computer and a phone, with the implant cutaway at the top"),
+   ("link", "Open the sample website", "/demo/palm-crest/"),
+   ("text", "Paper people keep", "A first-visit card that says what happens in what order, a referral pad with a numbered tooth chart, and a slide for the lobby screen."),
+   ("full", "med-harborlight", "The Harborlight set: logo, first-visit card, referral pad and lobby slide"),
+   ("text", "Posts that explain", "Four slides on how collagen remodeling works, and posts that answer what people ask before a first visit. No before and after photos, no promises."),
+   ("full", "med-solmere", "Nine posts for Solmere, a made-up skin clinic, with a skin model that shows collagen changing over months"),
   ]},
  {"slug": "pan-y-palma", "title": "Pan y Palma", "kicker": "Practice brand: truck, website, packaging", "cover": "pan-site", "practice": True,
   "intro": "A made-up Cuban food truck, designed as if it opens next month. The idea is a ventanita, the walk-up coffee window, on wheels.",

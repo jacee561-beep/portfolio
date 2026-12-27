@@ -1,0 +1,1 @@
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var bad=[].find.call(this.elements,function(i){return i.required&&!i.value.trim()});var m=document.getElementById("msg");if(bad){m.textContent="Please fill in your "+bad.name+".";bad.focus()}else m.textContent="This is a sample page, so nothing was sent."});

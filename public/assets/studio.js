@@ -106,6 +106,8 @@ const DESIGNS = [
     text: "My own shop, live since October 2026. About 50 pages with card checkout, order tracking, automatic emails, reviews and an admin side, all laid out for phones first." },
   { web: true, case: "unordinary-depot", image: "assets/design/site-horn-yard", title: "Horn Yard, 3D browser game", url: "https://yard.unordinarydepot.com",
     text: "Pick a train horn, pull the lever and hear it from the cab or a mile away. It runs in the browser on a phone or a computer, and every horn links to the store." },
+  { practice: true, medical: true, case: "medical-dental", url: "/demo/palm-crest/", image: "assets/design/med-implant-still", title: "Medical and dental visuals",
+    text: "Speculative concepts for made-up practices: 3D films of an implant, an aligner and a surgical driver, plus a clinic website, a printed set and social posts. No real patients." },
   { practice: true, case: "pan-y-palma", url: "/demo/pan-y-palma/", image: "assets/design/pan-site", title: "Pan y Palma, food truck",
     text: "A Cuban sandwich truck with a working website. It knows where the truck is today, takes the sandwich apart as you scroll, and adds up your order." },
   { practice: true, case: "corbrook", url: "/demo/corbrook/", image: "assets/design/corbrook-site", title: "Corbrook Air & Plumbing",

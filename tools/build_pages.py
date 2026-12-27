@@ -26,7 +26,7 @@ import brand
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
-V = "61"  # cache version for css/js; bump on any css/js edit
+V = "62"  # cache version for css/js; bump on any css/js edit
 BASE = "https://jacobgonzales.tv"
 
 D = json.loads(subprocess.run(["node", str(ROOT / "tools" / "dump_data.js")],
@@ -486,7 +486,8 @@ def design_figs(designs):
 def build_design():
     logos = design_figs([d for d in D["DESIGNS"] if not d.get("web") and not d.get("practice")])
     sites = design_figs([d for d in D["DESIGNS"] if d.get("web")])
-    practice = design_figs([d for d in D["DESIGNS"] if d.get("practice")])
+    practice = design_figs([d for d in D["DESIGNS"] if d.get("practice") and not d.get("medical")])
+    medical = design_figs([d for d in D["DESIGNS"] if d.get("medical")])
     body = f"""
 <main id="main">
   <section class="wrap page-head">
@@ -499,6 +500,11 @@ def build_design():
   <section aria-labelledby="websites">
     <div class="wrap"><h2 id="websites">Websites</h2></div>
     <div class="wrap design-list">{sites}
+    </div>
+  </section>
+  <section aria-labelledby="medical">
+    <div class="wrap"><h2 id="medical">Medical &amp; Dental Visuals (Speculative Concepts)</h2></div>
+    <div class="wrap design-list">{medical}
     </div>
   </section>
   <section aria-labelledby="practice">
@@ -794,6 +800,9 @@ def build_design_cases():
                 out.append(f'    <div class="dc-text"><h2>{e(b[1])}</h2>' + "".join(f"<p>{e(x)}</p>" for x in b[2:]) + "</div>")
             elif k == "link":
                 out.append(f'    <p class="dc-link"><a class="btn btn-line" href="{e(b[2])}">{e(b[1])}</a></p>')
+            elif k == "film":
+                sq = ' dc-sq' if b[2] <= b[3] else ''
+                out.append(f'    <figure class="dc-full{sq}"><video controls playsinline loop muted preload="none" poster="assets/posters/{b[1]}.jpg" width="{b[2]}" height="{b[3]}" aria-label="{e(b[4])}"><source src="assets/video/{b[1]}.mp4" type="video/mp4" /></video><figcaption>{e(b[5])}</figcaption></figure>')
             elif k == "video":
                 r = BY_ID[b[1]]
                 out.append(f'    <figure class="dc-full"><video controls playsinline preload="none" poster="assets/posters/{b[1]}.jpg" width="{r["w"]}" height="{r["h"]}" aria-label="{e(b[2])}"><source src="assets/video/{b[1]}.mp4" type="video/mp4" /></video><figcaption>{e(b[3])}</figcaption></figure>')

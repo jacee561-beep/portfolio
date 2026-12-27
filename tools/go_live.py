@@ -1,9 +1,9 @@
 """Put the new site live. Only on Jacob's words "go live" (and the studio name he picked).
 
   python tools/go_live.py            checks only, changes nothing
-  python tools/go_live.py --really   makes the lead database, commits, pushes to main (Cloudflare deploys main by itself), tests the live site
+  python tools/go_live.py --really   makes the lead database, commits, pushes to main, deploys with wrangler (Cloudflare does NOT build main by itself, seen Dec 27 2026), tests the live site
 
-Undo: git revert <the new commit>, then push to main again (ask Jacob first)
+Undo: npx wrangler rollback <the version id before> (ask Jacob first)
 """
 import json, re, subprocess, sys, time, urllib.request
 from pathlib import Path
@@ -67,11 +67,13 @@ print(run("npx --yes wrangler d1 migrations apply portfolio-leads --remote")[-40
 run(["git", "add", "-A"])
 run(["git", "commit", "-m", f"New site: {name}. Showreel, design page, contact form\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"])
 run("git push origin HEAD:main")
-print("Pushed. Waiting for Cloudflare...")
-for _ in range(30):
-    time.sleep(15)
-    if name in get("https://jacobgonzales.tv/")[1]: break
-else: sys.exit("The live page still shows the old site after 7 minutes. Look at the Cloudflare build log.")
+print("Pushed. Deploying...")
+print(run("npx --yes wrangler deploy")[-300:])
+want = re.search(r"<title>(.*?)</title>", text["index.html"])[1]          # the exact new title: the old page carried his name too
+for _ in range(12):
+    if want in get("https://jacobgonzales.tv/")[1]: break
+    time.sleep(10)
+else: sys.exit("The live page does not show the new title after 2 minutes.")
 for path in ("", "work", "services", "design", "about", "contact", "for-bolt-farm", "assets/video/showreel.mp4"):
     print(get(f"https://jacobgonzales.tv/{path}")[0], path or "home")
 print("\nLIVE. Now: send one test lead through /contact, check it with tools/lead_watch.py, then schedule lead_watch.py.")

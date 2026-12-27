@@ -395,6 +395,7 @@ button:hover .play, button:focus-visible .play, a:hover .play { opacity: 1; }
 /* design case pages */
 .dc-full { margin: 0 0 clamp(18px, 2.4vw, 34px); }
 .dc-full img, .dc-full video, .dc-duo img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--frame); }
+.dc-sq { max-width: 760px; }
 .dc-full figcaption { margin-top: 12px; color: var(--muted); font-size: 1rem; }
 .dc-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); margin-bottom: clamp(18px, 2.4vw, 34px); }
 .dc-duo img { aspect-ratio: 15 / 11; object-fit: cover; }
