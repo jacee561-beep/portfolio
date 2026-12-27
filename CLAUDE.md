@@ -201,7 +201,19 @@ Source archives live on his external drives (`F:` ~22 TB, `K:` ~3.7 TB) and his 
 
 ---
 
-## Design system — PLAIN PAPER (2026-12-14)
+## Design system: DARK + ORB (2026-12-22). This replaces PLAIN PAPER below
+
+Jacob, Dec 22: "jacob gonzales studios is lame", the photo looks "a little amatrue", the motto is "crtinge and dorky".
+- **The studio name lives in one place:** `tools/brand.py` (`NAME`, `LINES`; "@" is the O that becomes the orb, "o" is a plain disc).
+  To rename: change it, run `brand.py`, `make_share.py`, `build_pages.py`. The name is Jacob's pick and is NOT final until he says so.
+- Near-black ground `#0a0a0b`, off-white type, one typeface (Archivo, wide and heavy for headings). The only color is his own orb and his work.
+- The orb is his Cryptorubik animation, looped (`assets/brand/orb.mp4`), laid over an O of the wordmark.
+- **No portrait, no motto, no tagline.** Made-up client work is always labelled as practice.
+- Showreel source: `outputs/business/creative-services/showreel/build_reel.py`. The `showreel` entry is never counted as a piece.
+- The contact form posts to `/api/lead` (`src/worker.js` -> D1 `LEADS`), with email as the fallback.
+- Local preview: `node tools/dev_server.mjs` (127.0.0.1:5195); `wrangler dev` hangs on this PC.
+
+## Old design system: PLAIN PAPER (2026-12-14), replaced
 
 Jacob: "the site looks like it was made by AI." The EDIT BAY look (SMPTE bars, REC light, header
 timecode, clapperboard slate, 35mm strip, credits roll, "End of reel", condensed all-caps display type,

@@ -49,7 +49,7 @@ function paintAR(root = document) {
 const PHOTO_REV = 2;
 const photoSrc = (id) => `assets/photos/${id}.jpg?r=${PHOTO_REV}`;
 /* Same for posters — bump when a poster is re-grabbed in place. */
-const POSTER_REV = 2;
+const POSTER_REV = 4;
 /* Nov 25, 2026: pieces whose id starts "m-" live on Cloudflare R2 (bucket portfolio-video), not in assets/:
    video  https://media.jacobgonzales.tv/v/<name>.mp4, poster  .../p/<name>.jpg (no WebP thumb, no hover preview). */
 const MEDIA = "https://media.jacobgonzales.tv";

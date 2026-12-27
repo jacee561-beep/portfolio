@@ -21,9 +21,12 @@ import re
 import subprocess
 from pathlib import Path
 
+from design_cases import CASES as DESIGN_CASES
+import brand
+
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
-V = "41"  # cache version for css/js; bump on any css/js edit
+V = "61"  # cache version for css/js; bump on any css/js edit
 BASE = "https://jacobgonzales.tv"
 
 D = json.loads(subprocess.run(["node", str(ROOT / "tools" / "dump_data.js")],
@@ -31,11 +34,15 @@ D = json.loads(subprocess.run(["node", str(ROOT / "tools" / "dump_data.js")],
 SITE = D["SITE"]
 REELS = D["REELS"]          # hidden pieces are already removed by dump_data.js
 BY_ID = {r["id"]: r for r in REELS}
+BRAND = brand.NAME          # the studio name lives in tools/brand.py
+OWN_NAME = BRAND == "Jacob Gonzales"      # trading under his own name: don't say it twice
+COUNT = sum(1 for r in REELS if r["id"] != "showreel")
 EMAIL = SITE.get("email") or ""
 INSTA = SITE.get("instagram") or ""
+# No resume file on the site: it names his employer, and the site never does. He attaches it to each application.
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
-NOT_CLIENTS = {"Self-Directed", "Private Client"}
+NOT_CLIENTS = {"Self-Directed", "Private Client", "Showreel"}
 RETIRED_CASES = ["super-fit-champs", "the-unordinary-depot"]
 
 for pid in D["FEATURED"] + [c["cover"] for c in D["CASES"]]:
@@ -63,7 +70,7 @@ def poster(r, full=False):
     if rid.startswith("m-"):
         from urllib.parse import quote
         return f"https://media.jacobgonzales.tv/p/{quote(rid[2:])}.jpg"
-    return f"assets/posters/{rid}.jpg?r=2" if full else f"assets/thumbs/{rid}.webp?r=2"
+    return f"assets/posters/{rid}.jpg?r=4" if full else f"assets/thumbs/{rid}.webp?r=4"
 
 
 def img(r, full=False, lazy=True, alt=None):
@@ -73,11 +80,11 @@ def img(r, full=False, lazy=True, alt=None):
 
 
 # ---------------------------------------------------------------- shell
-FONTS = ("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600"
-         "&family=Public+Sans:wght@400;500;600&display=swap")
+FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-           "%3Crect width='64' height='64' rx='12' fill='%231d4f6e'/%3E"
-           "%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f6f3ee'%3EJ%3C/text%3E%3C/svg%3E")
+           "%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ffe600'/%3E%3Cstop offset='.35' stop-color='%23ff1f8f'/%3E"
+           "%3Cstop offset='.7' stop-color='%232a1cff'/%3E%3Cstop offset='1' stop-color='%2300e0c0'/%3E%3C/linearGradient%3E%3C/defs%3E"
+           "%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3C/svg%3E")
 
 NAV = [("work.html", "Work", "work"), ("services.html", "Services", "services"),
        ("about.html", "About", "about"), ("contact.html", "Contact", "contact")]
@@ -96,15 +103,16 @@ def head(title, desc, path, extra="", robots=""):
 <meta property="og:description" content="{e(desc)}" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{canon}" />
-<meta property="og:image" content="{BASE}/assets/share.jpg?r=3" />
+<meta property="og:image" content="{BASE}/assets/share.jpg?r=4" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#f6f3ee" />
+<meta name="theme-color" content="#0a0a0b" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="{FONTS}" />
 <link rel="stylesheet" href="/styles.css?v={V}" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?r=3" />
+<link rel="stylesheet" href="/brand.css?v={V}" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?r=4" />
 <link rel="icon" href="{FAVICON}" />
 <link rel="canonical" href="{canon}" />{extra}
 </head>
@@ -112,14 +120,16 @@ def head(title, desc, path, extra="", robots=""):
 """
 
 
-def header(active=None):
+def header(active=None, only=None):
+    """only: keep just these nav keys (the pages made for one employer don't need the price list)."""
+    nav = [x for x in NAV if only is None or x[2] in only]
     cur = ' aria-current="page"'
-    links = "\n".join(f'      <a href="{h}"{cur if k == active else ""}>{l}</a>' for h, l, k in NAV)
-    mlinks = "\n".join(f'        <a href="{h}"{cur if k == active else ""}>{l}</a>' for h, l, k in NAV)
+    links = "\n".join(f'      <a href="{h}"{cur if k == active else ""}>{l}</a>' for h, l, k in nav)
+    mlinks = "\n".join(f'        <a href="{h}"{cur if k == active else ""}>{l}</a>' for h, l, k in nav)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="index.html">Jacob Gonzales <span>Studio</span></a>
+    <a class="brand" href="index.html" aria-label="{e(BRAND)}, home">{e(BRAND)}</a>
     <nav class="nav" aria-label="Main">
 {links}
     </nav>
@@ -134,13 +144,30 @@ def header(active=None):
 """
 
 
-def footer():
+def footer(short=False):
+    """short: the pages made for one employer only link the work and who he is."""
+    if short:
+        return f"""
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-who">
+      <p class="ftr-name">Jacob Gonzales</p>
+      <p>Lake Worth, Florida</p>
+      <p><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>
+    </div>
+    <nav class="ftr-links" aria-label="Footer">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</footer>
+"""
     return f"""
 <footer class="ftr">
   <div class="wrap ftr-in">
     <div class="ftr-who">
-      <p class="ftr-name">Jacob Gonzales Studio</p>
-      <p>Lake Worth, Palm Beach County, Florida</p>
+      <p class="ftr-name">{e(BRAND)}</p>
+      <p>{"" if OWN_NAME else "Jacob Gonzales, "}Lake Worth, Florida</p>
       <p><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>
     </div>
     <nav class="ftr-links" aria-label="Footer">
@@ -218,8 +245,7 @@ def feature(r, size, first=False):
       </article>"""
 
 
-def build_home():
-    feats = [BY_ID[i] for i in D["FEATURED"]]
+def feature_rows(feats):
     # layout: a landscape piece runs full width when it stands alone, landscapes pair up,
     # verticals pair up beside their captions
     rows, i = [], 0
@@ -234,14 +260,17 @@ def build_home():
             rows.append([(r, "half"), (nxt, "half")]); i += 2
         else:
             rows.append([(r, "tall" if tall(r) else "wide")]); i += 1
-    feat_html = "\n".join(
-        '    <div class="f-row">\n' + "\n".join(feature(r, s, first=(n == 0 and k == 0)) for k, (r, s) in enumerate(row))
+    return "\n".join(
+        f'    <div class="f-row{" pair" if len(row) == 2 and all(tall(x) for x, _ in row) else ""}">\n' + "\n".join(feature(r, s, first=(n == 0 and k == 0)) for k, (r, s) in enumerate(row))
         + "\n    </div>" for n, row in enumerate(rows))
 
-    offer = "\n".join(f"""        <div class="offer-item">
-          <h3>{e(s['name'])}</h3>
-          <p>{e(s['line'])}</p>
-        </div>""" for s in D["SERVICES"])
+
+def build_home():
+    feat_html = feature_rows([BY_ID[i] for i in D["FEATURED"]])
+
+    designs = "\n".join(f'      <a href="design.html"><img src="{e(d["image"])}-dark.webp" alt="{e(d["title"])}{", practice design" if d.get("practice") else ""}" '
+                        f'width="1440" height="810" loading="lazy" decoding="async" /></a>' for d in D["DESIGNS"] if d.get("home"))
+    prices = "\n".join(f'      <li><a href="services.html#{e(x["id"])}"><span class="pl-name">{e(x["name"])}</span></a></li>' for x in D["SERVICES"])
 
     cases = "\n".join(f"""      <li>
         <a class="case-link" href="case-{c['slug']}.html">
@@ -250,55 +279,70 @@ def build_home():
           <span class="case-title">{e(c['title'])}</span>
         </a>
       </li>""" for c in D["CASES"])
+    cases = "\n".join(f"""      <li>
+        <a class="case-link" href="case-{c['slug']}.html">
+          <span class="media" data-ar="16/9"><img src="assets/design/{c['cover']}-small.webp" alt="" width="1000" height="563" loading="lazy" decoding="async" /></span>
+          <span class="meta">{e(c['kicker'])}</span>
+          <span class="case-title">{e(c['title'])}</span>
+        </a>
+      </li>""" for c in DESIGN_CASES if not c.get("practice")) + "\n" + cases
 
     ranked, vol = clients_ranked()
     skip = set(D["HOME_CLIENT_SKIP"])
-    names = [c for c in ranked if c not in skip][:12]
+    lead = [c for c in D["HOME_CLIENT_LEAD"] if c in ranked]      # the names people here know come first
+    names = (lead + [c for c in ranked if c not in skip and c not in lead])[:12]
 
     ld = json.dumps({
         "@context": "https://schema.org", "@type": "ProfessionalService",
-        "name": "Jacob Gonzales Studio", "url": BASE + "/", "image": BASE + "/assets/share.jpg",
+        "name": BRAND, "url": BASE + "/", "image": BASE + "/assets/share.jpg",
         "email": EMAIL,
         "areaServed": {"@type": "AdministrativeArea", "name": "Palm Beach County, Florida"},
         "address": {"@type": "PostalAddress", "addressLocality": "Lake Worth", "addressRegion": "FL",
                     "addressCountry": "US"},
         "sameAs": [INSTA] if INSTA else [],
         "founder": {"@type": "Person", "name": "Jacob Gonzales",
-                    "jobTitle": "Video editor and motion designer"},
+                    "jobTitle": "Video editor, graphic and motion designer"},
         "knowsAbout": [s["name"] for s in D["SERVICES"]],
     }, indent=2)
     extra = f'\n<script type="application/ld+json">\n{ld}\n</script>\n<script src="redirect.js?v={V}"></script>'
     body = f"""
 <main id="main">
 
-  <section class="intro wrap" aria-labelledby="introH">
-    <div class="intro-text">
-      <h1 id="introH">I&rsquo;m Jacob Gonzales. I edit video and make motion graphics and 3D animation for businesses and nonprofits.</h1>
-      <p class="lede">Event films, podcast clips, brand stories and logo animations. I work on my own, from Lake Worth in Palm Beach County, Florida. You send the footage by link; I send back finished files.</p>
-      <p class="actions"><a class="btn" href="work.html">See the work</a> <a class="link" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>
+  <section class="hero wrap" aria-labelledby="markH">
+    <h1 class="mark" id="markH">{brand.hero()}</h1>
+    <div class="hero-facts">
+      <p>{"" if OWN_NAME else "Jacob Gonzales. "}Video, design, websites and 3D.</p>
+      <p class="dim">Lake Worth, Florida</p>
+      <a class="btn" href="contact.html">Start a project</a>
     </div>
-    <figure class="intro-photo">
-      <img src="assets/jacob-headshot-RETOUCHED-real.jpg" alt="Jacob Gonzales" width="900" height="1124" fetchpriority="high" decoding="async" />
-    </figure>
   </section>
 
-  <section class="sec wrap" aria-labelledby="selH">
-    <div class="sec-head">
-      <h2 id="selH">Selected work</h2>
-      <a class="link" href="work.html">All {len(REELS)} pieces</a>
-    </div>
+  <section class="wrap" aria-label="Selected work">
     <div class="feat" id="feat">
 {feat_html}
     </div>
+    <p class="feat-more"><a class="btn btn-line" href="work.html">All {COUNT} pieces</a></p>
   </section>
 
-  <section class="sec wrap offer" aria-labelledby="offerH">
-    <h2 id="offerH">What I do</h2>
-    <div class="offer-body">
-{offer}
-      <p class="offer-web">{e(D['WEB_LINE'])}</p>
-      <p><a class="link" href="services.html">What each one includes, and prices</a></p>
+  <section class="sec wrap" aria-labelledby="desH">
+    <div class="sec-head">
+      <h2 id="desH">Design and websites</h2>
+      <a class="link" href="design.html">See the designs</a>
     </div>
+    <div class="duo">
+{designs}
+    </div>
+    <p class="meta">A new logo for Jiveh Aesthetics, and the store I run</p>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="offerH">
+    <div class="sec-head">
+      <h2 id="offerH">Services</h2>
+      <a class="link" href="services.html">What each one includes</a>
+    </div>
+    <ul class="price-list">
+{prices}
+    </ul>
   </section>
 
   <section class="sec wrap" aria-labelledby="caseH">
@@ -328,9 +372,9 @@ def build_home():
 </main>
 """
     page("index.html",
-         head("Jacob Gonzales Studio: video editing, motion graphics and 3D animation, Lake Worth FL",
+         head(f"{BRAND}: video, design, motion and 3D in Lake Worth, Florida",
               "I'm Jacob Gonzales, a video editor and motion designer in Lake Worth, Palm Beach County, FL. "
-              "Event films, podcast clips, brand stories, logo animation and 3D product animation.", "/", extra)
+              "Event films, podcast clips, brand stories, logo animation and 3D animation.", "/", extra)
          + header() + body + footer() + LIGHTBOX + scripts(*DATA, "home.js"))
 
 
@@ -340,7 +384,7 @@ def build_work():
 <main id="main">
   <section class="wrap page-head">
     <h1>Work</h1>
-    <p class="lede">Every finished piece I can show, {len(REELS)} in all. Pick a kind of work to narrow it down, or search by client.</p>
+    <p class="lede">Every finished piece I can show, {COUNT} in all. Pick a kind of work to narrow it down, or search by client.</p>
     <div class="work-bar">
       <div class="chips" id="filters" role="group" aria-label="Filter by kind of work"></div>
       <div class="work-tools">
@@ -366,7 +410,7 @@ def build_work():
 </main>
 """
     page("work.html",
-         head("Work | Jacob Gonzales Studio",
+         head(f"Work | {BRAND}",
               "Every finished piece by Jacob Gonzales: social reels, video editing, motion graphics, logo animation, "
               "3D, podcasts and nonprofit event films.", "/work")
          + header("work") + body + footer() + LIGHTBOX + scripts(*DATA, "work.js"))
@@ -377,8 +421,16 @@ def build_services():
     blocks = []
     for s in D["SERVICES"]:
         r = BY_ID.get(s.get("example") or "")
-        count = sum(1 for x in REELS if s["filter"] in x["tags"])
+        count = sum(1 for x in REELS if x["id"] != "showreel" and s.get("filter") in x["tags"])
+        more = (f'<a class="link" href="work.html?s={e(s["filter"])}">See {count} examples</a>' if count
+                else f'<a class="link" href="{e(s["page"])}">{"See the sites" if s["id"] == "web" else "See the designs"}</a>' if s.get("page") else "")
         ex = ""
+        if s.get("image"):
+            ex = f"""
+        <figure class="svc-ex">
+          <a href="{e(s['page'])}"><img src="{e(s['image'])}-small.webp" alt="{e(s['caption'])}" width="1000" height="563" loading="lazy" decoding="async" /></a>
+          <figcaption>{e(s['caption'])}</figcaption>
+        </figure>"""
         if r:
             ex = f"""
         <figure class="svc-ex">
@@ -391,7 +443,7 @@ def build_services():
         <h2 id="svc-{e(s['id'])}">{e(s['name'])}</h2>
         <p>{e(s['line'])}</p>
         {f'<p class="svc-from">{e(s["from"])}</p>' if D["SHOW_PRICES"] and s.get("from") else ""}
-        <p class="svc-links">{f'<a class="link" href="work.html?s={e(s["filter"])}">See {count} examples</a>' if count else ""}
+        <p class="svc-links">{more}
           <a class="link" href="contact.html?service={e(s['id'])}">Ask about this</a></p>
       </div>{ex}
     </section>""")
@@ -399,7 +451,7 @@ def build_services():
 <main id="main">
   <section class="wrap page-head">
     <h1>Services</h1>
-    <p class="lede">Three things, for businesses, nonprofits and agencies. You send the footage, logo or 3D file; I edit, animate or build it and send back final files sized for every place you post.{" Prices are starting points: every project gets a written quote first." if D["SHOW_PRICES"] else ""}</p>
+    <p class="lede">Five things, for businesses, nonprofits and agencies. You send the footage, logo or 3D file; I edit, animate or build it and send back final files sized for every place you post.{" Prices are starting points: every project gets a written quote first." if D["SHOW_PRICES"] else ""}</p>
   </section>
 
   <div class="wrap svc-list">{''.join(blocks)}
@@ -408,16 +460,83 @@ def build_services():
   <section class="wrap sec narrow" aria-labelledby="howH">
     <h2 id="howH">How it works</h2>
     <p>Email me what you need, where it will run and when. I reply with a written quote and a date. Half the fee starts the work and the rest is due on delivery. You get a first cut, two rounds of changes, then the final files.</p>
-    <p>{e(D['WEB_LINE'])} I also take overflow editing and motion work from agencies.</p>
+    <h2 id="studios">For agencies and studios</h2>
+    <p>I take overflow editing, motion and design on contract, by the hour or by the piece. I work in Premiere Pro, After Effects, DaVinci Resolve and Blender, inside your project files and naming, and under your name if you want it that way. Free most weekday afternoons and evenings, Eastern.</p>
+    <p>Resume on request: <a class="link" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>
     <p><a class="btn" href="contact.html">Start a project</a></p>
   </section>
 </main>
 """
     page("services.html",
-         head("Services | Jacob Gonzales Studio",
-              "Video editing and social reels, motion graphics and logo animation, and 3D product animation, "
+         head(f"Services | {BRAND}",
+              "Video editing and social reels, motion graphics, logo and graphic design, websites and 3D animation, "
               "with starting prices. Jacob Gonzales, Lake Worth FL.", "/services")
          + header("services") + body + footer() + LIGHTBOX + scripts(*DATA, "services.js"))
+
+
+# ---------------------------------------------------------------- DESIGN
+def design_figs(designs):
+    return "\n".join(f"""
+    <figure class="design">
+      <a href="{e('case-' + d['case'] + '.html' if d.get('case') else d['image'] + '.webp')}"><picture><source media="(max-width: 759px)" srcset="{e(d['image'])}-dark.webp" /><img src="{e(d['image'])}.webp" alt="{e(d['title'])}" width="2400" height="1350"{'' if i == 0 else ' loading="lazy"'} decoding="async" /></picture></a>
+      <figcaption><strong>{e(d['title'])}{" (practice)" if d.get("practice") else ""}</strong> {e(d['text'])}{f' <a class="link" href="{e(d["url"])}">{"Open the site" if d.get("practice") else "Visit the site"}</a>' if d.get("url") else ""}{f' <a class="link" href="case-{e(d["case"])}.html">Read the case study</a>' if d.get("case") else ""}</figcaption>
+    </figure>""" for i, d in enumerate(designs))
+
+
+def build_design():
+    logos = design_figs([d for d in D["DESIGNS"] if not d.get("web") and not d.get("practice")])
+    sites = design_figs([d for d in D["DESIGNS"] if d.get("web")])
+    practice = design_figs([d for d in D["DESIGNS"] if d.get("practice")])
+    body = f"""
+<main id="main">
+  <section class="wrap page-head">
+    <h1>Design and websites</h1>
+    <p class="lede">Logos, signs, print pieces, websites and vehicle wraps. Open any one to see how it was made.</p>
+    <p class="actions"><a class="btn" href="contact.html?service=design">Ask about a design</a> <a class="link" href="services.html#design">Prices</a></p>
+  </section>
+  <div class="wrap design-list">{logos}
+  </div>
+  <section aria-labelledby="websites">
+    <div class="wrap"><h2 id="websites">Websites</h2></div>
+    <div class="wrap design-list">{sites}
+    </div>
+  </section>
+  <section aria-labelledby="practice">
+    <div class="wrap"><h2 id="practice">Practice brands</h2><p class="lede">Made-up companies, designed all the way through: vehicle, working website and paper.</p></div>
+    <div class="wrap design-list">{practice}
+    </div>
+  </section>
+</main>
+"""
+    page("design.html",
+         head(f"Design and websites | {BRAND}",
+              "Logo, sign, print, website and vehicle wrap design by Jacob Gonzales in Lake Worth, Palm Beach County, FL.", "/design")
+         + header() + body + footer() + LIGHTBOX + scripts(*DATA))
+
+
+# ---------------------------------------------------------------- PICKS
+def build_picks():
+    """One unlisted page per job application: only the pieces that fit that company. Choices live in tools/picks.json."""
+    picks = json.loads((ROOT / "tools" / "picks.json").read_text(encoding="utf-8"))
+    for slug, x in picks.items():
+        figs = design_figs([d for d in D["DESIGNS"] if d["image"].split("/")[-1] in x.get("designs", [])])
+        figs = f'\n  <div class="wrap design-list">{figs}\n  </div>' if figs else ""
+        body = f"""
+<main id="main">
+  <section class="wrap page-head">
+    <h1>Picked for {e(x['name'])}</h1>
+    <p class="who">Jacob Gonzales, {e(x.get('role', 'video editor and motion designer'))}. Lake Worth, Florida.</p>
+    <p class="lede">{e(x['line'])}</p>
+    <p class="actions"><a class="btn" href="mailto:{e(EMAIL)}">Email me</a> <span>{e(EMAIL)}</span> <a class="link" href="work.html">More work</a></p>
+  </section>{figs}
+  <section class="wrap feat" id="feat" aria-label="Pieces picked for {e(x['name'])}">
+{feature_rows([BY_ID[i] for i in x['ids']])}
+  </section>
+</main>
+"""
+        page(f"for-{slug}.html",
+             head(f"Picked for {x['name']} | {BRAND}", x["line"], f"/for-{slug}", robots='\n<meta name="robots" content="noindex" />')
+             + header(only=("work", "about")) + body + footer(short=True) + LIGHTBOX + scripts(*DATA, "home.js"))
 
 
 # ---------------------------------------------------------------- ABOUT
@@ -430,26 +549,23 @@ def build_about():
     body = f"""
 <main id="main">
   <section class="wrap about">
-    <figure class="about-photo">
-      <img src="assets/jacob-headshot-RETOUCHED-real.jpg" alt="Jacob Gonzales" width="900" height="1124" decoding="async" />
-    </figure>
     <div class="about-text">
       <h1>About</h1>
-      <p class="lede">I&rsquo;m Jacob Gonzales. I edit video and make motion graphics and 3D animation, under the name Jacob Gonzales Studio, from Lake Worth in Palm Beach County, Florida.</p>
-      <p>Most of my work is editing. I turn long podcast episodes into short vertical clips, cut event and fundraiser films for nonprofits, and put together brand stories, testimonials and campaign spots for companies. Alongside that I animate logos, show intros and lower thirds in After Effects, and build 3D animation in Blender.</p>
+      <p class="lede">I&rsquo;m Jacob Gonzales. I edit video, animate and design{"" if OWN_NAME else ", and run " + BRAND}{" in Lake Worth, Palm Beach County" if OWN_NAME else " from Lake Worth in Palm Beach County"}, Florida.</p>
+      <p>Most of my work is editing. I turn long podcast episodes into short vertical clips, cut event and fundraiser films for nonprofits, and put together brand stories, testimonials and campaign spots for companies. Alongside that I animate logos, show intros and lower thirds in After Effects, and build 3D animation in Blender. I also design logos, signs, print pieces and vehicle wraps.</p>
       <p>I work on my own, so the person you email is the person who edits your video. You send the footage by link, I send a first cut, and we go from there.</p>
       <p>I&rsquo;ve made work for NRG Podcast, the Literacy Coalition of Palm Beach County, Sojourners, Sparked, CEO Discovery and {len(ranked) - 5} other clients and shows. <a class="link" href="clients.html">See them all</a>.</p>
-      <dl class="facts">
-{facts}
-      </dl>
       <p class="actions"><a class="btn" href="contact.html">Start a project</a> <a class="link" href="work.html">See the work</a></p>
     </div>
+    <dl class="facts">
+{facts}
+    </dl>
   </section>
 </main>
 """
     page("about.html",
-         head("About | Jacob Gonzales Studio",
-              "Jacob Gonzales: video editor and motion designer in Lake Worth, Palm Beach County, FL. "
+         head(f"About | {BRAND}",
+              "Jacob Gonzales: video editor, graphic and motion designer in Lake Worth, Palm Beach County, FL. "
               "The person you email is the person who edits your video.", "/about")
          + header("about") + body + footer() + LIGHTBOX + scripts(*DATA))
 
@@ -470,7 +586,7 @@ def build_contact():
     </div>
     <form class="brief" id="brief" aria-labelledby="briefH">
       <h2 id="briefH">Or fill this in</h2>
-      <p class="dim">It writes the email for you. Nothing is sent from this page.</p>
+      <p class="dim">It comes straight to me. I reply by email.</p>
       <label for="bWhat">What do you need?</label>
       <select id="bWhat">
 {opts}
@@ -493,17 +609,21 @@ def build_contact():
         <option selected>Not sure</option>
       </select>
       <label for="bName">Your name and business</label>
-      <input id="bName" type="text" autocomplete="organization" />
-      <label for="bMsg">Anything else</label>
-      <textarea id="bMsg" rows="4"></textarea>
-      <p><a class="btn" id="briefSend" href="mailto:{e(EMAIL)}">Open it in my email</a></p>
+      <input id="bName" type="text" autocomplete="name" maxlength="120" required />
+      <label for="bEmail">Your email</label>
+      <input id="bEmail" type="email" autocomplete="email" maxlength="160" required />
+      <label for="bMsg">What are you making?</label>
+      <textarea id="bMsg" rows="4" maxlength="3000"></textarea>
+      <div hidden><label for="bSite">Leave this empty</label><input id="bSite" type="text" tabindex="-1" autocomplete="off" /></div>
+      <p><button class="btn" id="briefSend" type="submit">Send</button></p>
+      <p id="briefNote" role="status"></p>
     </form>
   </section>
 </main>
 """
     page("contact.html",
-         head("Contact | Jacob Gonzales Studio",
-              "Email Jacob Gonzales about video editing, social reels, motion graphics, logo animation or 3D product animation. "
+         head(f"Contact | {BRAND}",
+              "Email Jacob Gonzales about video editing, social reels, logo and graphic design, motion graphics or 3D animation. "
               "Lake Worth, Palm Beach County, FL.", "/contact")
          + header("contact") + body + footer()
          + scripts("assets/site-config.js", "assets/studio.js", "common.js", "shell.js", "contact.js"))
@@ -521,9 +641,9 @@ CASE_COPY = {
                  "the sponsors, and a recap people can share once the night is over. Each film had to stand on its "
                  "own and still sit with the others as one set.",
         "did": ["Edited the recap film of the 2026 night.",
-                "Edited the nominee, winner and sponsor films, one per organisation.",
+                "Edited the nominee, winner and sponsor films, one per organization.",
                 "Cut a vertical recap reel for social."],
-        "groups": [("recap films", r"recap|reel 1"), ("nominee films", r"nominee|initiative"),
+        "groups": [("recap films", r"recap"), ("nominee films", r"nominee|initiative"),
                    ("winner films", r"winner"), ("sponsor films", r"sponsor")],
     },
     "sparked": {
@@ -548,7 +668,7 @@ CASE_COPY = {
                 "Reframed the multi-camera footage to vertical, following whoever is speaking.",
                 "Added animated captions and punch-in zooms timed to the speaker.",
                 "Animated the podcast&rsquo;s intro."],
-        "groups": [("vertical clips", r"reel|highlight|clip|swimming|radio|reel cut"),
+        "groups": [("vertical clips", r"reel|highlight|clip|swimming|radio|wherever"),
                    ("intro animation", r"intro"), ("episode excerpt", r"episode")],
     },
     "travel-hacker-teddy": {
@@ -631,11 +751,11 @@ def build_cases():
         <ul class="did">
 {chr(10).join(f'          <li>{x}</li>' for x in copy['did'])}
         </ul>
-        <h2>The result</h2>
+        <h2>What was delivered</h2>
         <ul class="made">
           {''.join(made)}
         </ul>
-        <p class="dim">{len(pieces)} finished pieces, {e(runtime(secs))} of video in all ({e(fmt)}). Every one is below.</p>
+        <p class="dim">{len(pieces)} finished pieces, {e(runtime(secs))} of video in all ({e(fmt)}). All of them are below.</p>
       </div>
     </div>
     <h2 class="case-h2">Every piece</h2>
@@ -648,10 +768,63 @@ def build_cases():
 </main>
 """
         page(f"case-{c['slug']}.html",
-             head(f"{c['title']}: case study | Jacob Gonzales Studio",
+             head(f"{c['title']}: case study | {BRAND}",
                   f"{c['title']}: {c['kicker'].lower()}. {len(pieces)} finished pieces by Jacob Gonzales.",
                   f"/case-{c['slug']}")
              + header("work") + body + footer() + LIGHTBOX + scripts(*DATA, "case.js"))
+
+
+def build_design_cases():
+    """Case pages for design, product and web work. Words and pictures: tools/design_cases.py."""
+    def pic(name, alt, cls="", lazy=True):
+        from PIL import Image
+        w, h = Image.open(PUB / "assets/design" / f"{name}.webp").size
+        return (f'<img class="{cls}" src="assets/design/{name}.webp" srcset="assets/design/{name}-dark.webp 1440w, assets/design/{name}.webp {w}w" sizes="(max-width: 1480px) 100vw, 1384px" '
+                f'alt="{e(alt)}" width="{w}" height="{h}"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""} decoding="async" />')
+    n = len(DESIGN_CASES)
+    for i, c in enumerate(DESIGN_CASES):
+        out = []
+        for b in c["blocks"]:
+            k = b[0]
+            if k == "full":
+                out.append(f'    <figure class="dc-full">{pic(b[1], b[2])}</figure>')
+            elif k == "duo":
+                out.append(f'    <div class="dc-duo">{pic(b[1], b[2])}{pic(b[3], b[4])}</div>')
+            elif k == "text":
+                out.append(f'    <div class="dc-text"><h2>{e(b[1])}</h2>' + "".join(f"<p>{e(x)}</p>" for x in b[2:]) + "</div>")
+            elif k == "link":
+                out.append(f'    <p class="dc-link"><a class="btn btn-line" href="{e(b[2])}">{e(b[1])}</a></p>')
+            elif k == "video":
+                r = BY_ID[b[1]]
+                out.append(f'    <figure class="dc-full"><video controls playsinline preload="none" poster="assets/posters/{b[1]}.jpg" width="{r["w"]}" height="{r["h"]}" aria-label="{e(b[2])}"><source src="assets/video/{b[1]}.mp4" type="video/mp4" /></video><figcaption>{e(b[3])}</figcaption></figure>')
+        glance = "\n".join(f"          <div><dt>{e(a)}</dt><dd>{e(v)}</dd></div>" for a, v in c["glance"])
+        nxt = DESIGN_CASES[(i + 1) % n]
+        body = f"""
+<main id="main">
+  <article class="wrap case dc">
+    <p class="back"><a class="link" href="design.html">&larr; Design and websites</a></p>
+    <header class="case-head">
+      <p class="meta">{e(c['kicker'])}</p>
+      <h1>{e(c['title'])}</h1>
+      <p class="lede">{e(c['intro'])}</p>
+    </header>
+    <figure class="dc-full">{pic(c['cover'], c['title'], lazy=False)}</figure>
+    <aside class="glance dc-glance" aria-label="At a glance">
+        <dl>
+{glance}
+        </dl>
+    </aside>
+{chr(10).join(out)}
+    <div class="case-next">
+      <a class="btn" href="contact.html?service=design">Start a project like this</a>
+      <a class="link" href="case-{nxt['slug']}.html">Next: {e(nxt['title'])} &rarr;</a>
+    </div>
+  </article>
+</main>
+"""
+        page(f"case-{c['slug']}.html",
+             head(f"{c['title']} | {BRAND}", f"{c['title']}. {c['kicker']}. By Jacob Gonzales.", f"/case-{c['slug']}")
+             + header() + body + footer() + LIGHTBOX + scripts(*DATA))
 
 
 def build_retired():
@@ -664,7 +837,7 @@ def build_retired():
 <meta name="robots" content="noindex" />
 <meta http-equiv="refresh" content="0; url=/work" />
 <link rel="canonical" href="{BASE}/work" />
-<title>Moved | Jacob Gonzales Studio</title>
+<title>Moved | {BRAND}</title>
 </head>
 <body>
 <p>This page has moved. <a href="/work">See the work</a>.</p>
@@ -693,15 +866,15 @@ def group_page(name, active, title, h1, lede, desc, path, script_list):
 
 
 def build_groups():
-    group_page("clients.html", None, "Clients | Jacob Gonzales Studio", "Clients",
+    group_page("clients.html", None, f"Clients | {BRAND}", "Clients",
                "Each client with the pieces I made for them.",
-               "Every client of Jacob Gonzales Studio, with the pieces made for each: formats, running time and kinds of work.",
+               f"Every client of {BRAND}, with the pieces made for each: formats, running time and kinds of work.",
                "/clients", ["assets/site-config.js", "assets/manifest.js", "common.js", "shell.js", "clients.js"])
-    group_page("podcasts.html", None, "Podcasts | Jacob Gonzales Studio", "Podcasts",
+    group_page("podcasts.html", None, f"Podcasts | {BRAND}", "Podcasts",
                "Clips and episodes I&rsquo;ve edited, grouped by show.",
                "Podcast clips and episode edits by Jacob Gonzales, grouped by show.",
                "/podcasts", ["assets/site-config.js", "assets/manifest.js", "common.js", "shell.js", "podcasts.js"])
-    group_page("photography.html", None, "Photography | Jacob Gonzales Studio", "Photography",
+    group_page("photography.html", None, f"Photography | {BRAND}", "Photography",
                "Headshots and portraits, grouped by session.",
                "Headshot and portrait photography by Jacob Gonzales, grouped by session.",
                "/photography", ["assets/photos-manifest.js", "common.js", "shell.js", "photos.js"])
@@ -717,7 +890,7 @@ def build_404():
   </section>
 </main>
 """
-    s = head("Page not found | Jacob Gonzales Studio", "Page not found.", "/404",
+    s = head(f"Page not found | {BRAND}", "Page not found.", "/404",
              robots='\n<meta name="robots" content="noindex" />')
     # 404 is served at any path: make every link absolute
     hdr = header().replace('href="', 'href="/').replace('href="/#', 'href="#')
@@ -726,8 +899,8 @@ def build_404():
 
 
 def build_sitemap():
-    urls = [("/", "1.0"), ("/work", "0.9"), ("/services", "0.8")] + \
-           [(f"/case-{c['slug']}", "0.8") for c in D["CASES"]] + \
+    urls = [("/", "1.0"), ("/work", "0.9"), ("/services", "0.8"), ("/design", "0.8")] + \
+           [(f"/case-{c['slug']}", "0.8") for c in DESIGN_CASES + D["CASES"]] + \
            [("/about", "0.7"), ("/contact", "0.7"), ("/clients", "0.6"), ("/podcasts", "0.6"), ("/photography", "0.6")]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url><loc>{BASE}{u}</loc><priority>{p}</priority></url>" for u, p in urls]
@@ -740,9 +913,12 @@ if __name__ == "__main__":
     build_home()
     build_work()
     build_services()
+    build_design()
+    build_picks()
     build_about()
     build_contact()
     build_cases()
+    build_design_cases()
     build_retired()
     build_groups()
     build_404()

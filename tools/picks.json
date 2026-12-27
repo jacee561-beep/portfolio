@@ -1,0 +1,131 @@
+{
+  "bolt-farm": {
+    "name": "Bolt Farm Treehouse",
+    "line": "Short vertical edits, chosen for warmth, pace and the first two seconds.",
+    "ids": [
+      "m-195-mole-mole-bar-reel-v2-steady-sharp-9x16",
+      "hona-recap",
+      "childrens-harbor-reel1",
+      "m-187-mole-mole-reel-3-mole-to-the-table-9x16",
+      "m-197-mole-mole-reel-2-good-drinks-brighter-nights-9x16",
+      "m-470-clinics-can-help-cch-golf-reel-2"
+    ]
+  },
+  "yoangelolo": {
+    "name": "yoangelolo",
+    "line": "Longer pieces with a story to hold, plus the graphics I would bring to yours.",
+    "ids": [
+      "m-277-hona-2026-hona-2026-recap-final-v6c-4k",
+      "m-368-cattle-car-vid-bear-witness-v3d-hope-1080p",
+      "insight-brand-story",
+      "wjm-pizza",
+      "hona-recap",
+      "cryptorubik-spot"
+    ]
+  },
+  "metal-roof-training": {
+    "name": "Metal Roof Training",
+    "line": "Trades first, then longer pieces and clean on-screen text.",
+    "ids": [
+      "m-117-bugsy-bugsy-dec-12-the-best-rat-bait",
+      "m-113-bugsy-bugsy-dec-18-sealed-up-to-wazoo-still-getting-rats",
+      "m-368-cattle-car-vid-bear-witness-v3d-hope-1080p",
+      "insight-brand-story",
+      "nrg-manifold-episode",
+      "od2a-webinar-titles"
+    ]
+  },
+  "snowball": {
+    "name": "Snowball",
+    "line": "Edits that build something on screen instead of only trimming it.",
+    "ids": [
+      "showreel",
+      "m-329-pbcmss-sbrit-reel-1-schools-can-help-final",
+      "m-333-pbcmss-sbrit-reel-3-fear-of-the-unknown",
+      "cryptorubik-spot",
+      "tht-plane-intro",
+      "m-195-mole-mole-bar-reel-v2-steady-sharp-9x16",
+      "nrg-manifold-highlight"
+    ]
+  },
+  "collier-simon": {
+    "name": "Collier Simon",
+    "line": "Social cuts and motion design, short enough to watch between meetings.",
+    "ids": [
+      "showreel",
+      "m-195-mole-mole-bar-reel-v2-steady-sharp-9x16",
+      "m-333-pbcmss-sbrit-reel-3-fear-of-the-unknown",
+      "cryptorubik-orb",
+      "tht-plane-intro",
+      "sparked-logo",
+      "rtdb-logo-intro"
+    ]
+  },
+  "creator-atlas": {
+    "name": "Creator Atlas",
+    "line": "Talking heads and long conversations, edited to stay clear and moving.",
+    "ids": [
+      "nrg-manifold-episode",
+      "ceod-value-prop",
+      "sparked-how-it-works",
+      "rtdb-ep8-episode",
+      "od2a-webinar-titles",
+      "insight-brand-story"
+    ]
+  },
+  "travelpro": {
+    "name": "Travelpro",
+    "line": "Social-first video: products, people and events.",
+    "ids": [
+      "m-195-mole-mole-bar-reel-v2-steady-sharp-9x16",
+      "m-197-mole-mole-reel-2-good-drinks-brighter-nights-9x16",
+      "m-470-clinics-can-help-cch-golf-reel-2",
+      "childrens-harbor-reel1",
+      "m-462-alz-recap-alz-recap-v3-master-1080p",
+      "tht-plane-intro"
+    ]
+  },
+  "sidecar": {
+    "name": "Sidecar Doughnuts",
+    "role": "graphic and motion designer",
+    "line": "Design for a shop with real orders going out the door, and food cut to make you hungry.",
+    "designs": [
+      "jiveh-identity",
+      "depot-identity",
+      "depot-print",
+      "pan-y-palma-truck"
+    ],
+    "ids": [
+      "m-187-mole-mole-reel-3-mole-to-the-table-9x16",
+      "m-197-mole-mole-reel-2-good-drinks-brighter-nights-9x16",
+      "m-329-pbcmss-sbrit-reel-1-schools-can-help-final",
+      "m-195-mole-mole-bar-reel-v2-steady-sharp-9x16"
+    ]
+  },
+  "chappellroberts": {
+    "name": "ChappellRoberts",
+    "line": "People telling hard stories, health and nonprofit films, and the graphics around them.",
+    "ids": [
+      "showreel",
+      "sojourners-gail",
+      "m-333-pbcmss-sbrit-reel-3-fear-of-the-unknown",
+      "insight-brand-story",
+      "m-368-cattle-car-vid-bear-witness-v3d-hope-1080p",
+      "m-277-hona-2026-hona-2026-recap-final-v6c-4k",
+      "cch-crib-donation"
+    ]
+  },
+  "dunn-and-co": {
+    "name": "Dunn&Co",
+    "line": "Motion design and 3D first, then short cuts with some personality.",
+    "ids": [
+      "showreel",
+      "tht-plane-intro",
+      "cryptorubik-spot",
+      "m-195-mole-mole-bar-reel-v2-steady-sharp-9x16",
+      "m-333-pbcmss-sbrit-reel-3-fear-of-the-unknown",
+      "cryptorubik-orb",
+      "rtdb-logo-intro"
+    ]
+  }
+}

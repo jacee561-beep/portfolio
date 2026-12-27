@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pan y Palma, Cuban sandwiches and cafecito (practice site)</title>
+<meta name="description" content="A practice website for a made-up food truck, designed by Jacob Gonzales." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1d4a38" />
+<link rel="icon" href="frond.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Fraunces:opsz,wght,SOFT@9..144,500..900,100&display=fallback" />
+<link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="note">Practice site. Design by <a href="/design#websites">Jacob Gonzales</a></p>
+
+<header class="top" id="top">
+  <div class="awning" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">Pan y Palma</a>
+    <ul>
+      <li><a href="#cubano">The Cubano</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#week">This week</a></li>
+      <li><a href="#catering">Catering</a></li>
+    </ul>
+    <a class="pill" href="#menu">Order <span id="navCount" hidden></span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-copy">
+      <h1 id="h1"><span>Pressed bread.</span> <span>Strong coffee.</span> <span>Four wheels.</span></h1>
+      <p class="lede">Cuban sandwiches and cafecito from a green truck in Palm Beach County. Order at the window, or here and skip the line.</p>
+    </div>
+    <div class="today" id="today" aria-live="polite">
+      <p class="today-k"><span class="dot" id="dot"></span><span id="todayState"></span></p>
+      <p class="today-place" id="todayPlace"></p>
+      <p class="today-time" id="todayTime"></p>
+      <a class="link" href="#week">See the whole week</a>
+    </div>
+    <div class="road">
+      <div class="truck" id="truck">
+        <img src="truck-driver.svg?v=5" alt="A cream and palm green food truck with a pink striped awning. The side reads Pan y Palma, Cuban sandwiches and cafecito." width="289" height="126" />
+        <svg class="wheels" viewBox="-2 -2 289 126.3" aria-hidden="true">
+          <g class="wheel" id="w1"><circle cx="43" cy="105.8" r="16.5" fill="#1b1c1e"/><circle cx="43" cy="105.8" r="9.4" fill="#c8ccd0"/><g fill="#7d8287"><circle cx="43" cy="99.6" r="1.25"/><circle cx="48.9" cy="103.9" r="1.25"/><circle cx="46.6" cy="110.8" r="1.25"/><circle cx="39.4" cy="110.8" r="1.25"/><circle cx="37.1" cy="103.9" r="1.25"/></g><circle cx="43" cy="105.8" r="3" fill="#3a3d40"/></g>
+          <g class="wheel" id="w2"><circle cx="201" cy="105.8" r="16.5" fill="#1b1c1e"/><circle cx="201" cy="105.8" r="9.4" fill="#c8ccd0"/><g fill="#7d8287"><circle cx="201" cy="99.6" r="1.25"/><circle cx="206.9" cy="103.9" r="1.25"/><circle cx="204.6" cy="110.8" r="1.25"/><circle cx="197.4" cy="110.8" r="1.25"/><circle cx="195.1" cy="103.9" r="1.25"/></g><circle cx="201" cy="105.8" r="3" fill="#3a3d40"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="stackwrap" id="cubano" aria-labelledby="h2c">
+    <div class="stack">
+      <div class="stack-copy">
+        <h2 id="h2c">Inside the Cubano</h2>
+        <ol class="layers" id="layerList">
+          <li>Cuban bread, buttered</li>
+          <li>Yellow mustard</li>
+          <li>Dill pickles</li>
+          <li>Swiss cheese</li>
+          <li>Roast pork, sour orange and garlic</li>
+          <li>Sweet ham</li>
+          <li>Pressed flat until it cracks</li>
+        </ol>
+      </div>
+      <svg class="sandwich" id="sandwich" viewBox="0 0 700 760" role="img" aria-label="A Cuban sandwich shown layer by layer: bread, mustard, pickles, Swiss, pork, ham and bread.">
+        <g id="steam" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity="0">
+          <path d="M250 150c-26-34 26-52 0-90"/><path d="M350 130c-26-34 26-52 0-90"/><path d="M450 150c-26-34 26-52 0-90"/>
+        </g>
+        <g data-l="6"><path fill="#d2914a" d="M72 0h556c12 0 14 10 12 20-6 34-34 44-74 44H134c-40 0-68-10-74-44-2-10 0-20 12-20z"/><path fill="#f3dcae" d="M72 0h556c8 0 12 5 12 12H60c0-7 4-12 12-12z"/><path fill="#b9762f" d="M78 40c14 18 36 24 62 24h420c26 0 48-6 62-24-20 11-42 13-70 13H148c-28 0-50-2-70-13z"/></g>
+        <g data-l="5"><path fill="#d86f7c" d="M52 20c30-20 58 6 92-6s60-10 96 0 62 8 96-2 64-8 98 2 60 6 92-4 74-10 118 8c12 6 10 22-4 24-60 8-90-6-130 0s-74 10-112 2-70-8-112 0-74 8-112 0-72-4-108 2c-12 2-26-16-14-26z"/><path fill="#f0a3a8" d="M58 14c30-16 56 6 90-6s62-8 96 2 62 4 96-4 64-6 98 2 58 6 90-4 70-8 106 6c-40 6-70 0-106 8s-62 6-94-2-62-6-96 2-66 6-98-2-62-4-94 4-56 8-88-6z"/></g>
+        <g data-l="4"><path fill="#a9683c" d="M66 14c20-18 60-14 96-10s60-12 100-6 70 10 108 0 70-4 106 2 80-10 122 0 46 26 34 38-60 10-96 8-70 8-112 4-78-6-120 0-84 4-124-2-92 6-112-8-14-16-2-26z"/><g fill="none" stroke="#dcae84" stroke-width="7" stroke-linecap="round"><path d="M104 22c40 10 74-6 116 4"/><path d="M262 16c40 12 70 0 110 6"/><path d="M420 26c40-8 80 8 120-2"/><path d="M150 36c30 4 60-2 90 2"/><path d="M350 38c40-6 80 4 120-2"/></g></g>
+        <g data-l="3"><path fill="#e8b93e" d="M58 4h584v12l-64 6-40 34-46-34-120 0-44 40-50-40-96 0-36 28-40-28-48-4z"/><path fill="#f8d873" d="M58 0h584c4 0 5 10 0 11H58c-5-1-4-11 0-11z"/><g fill="#d49f24"><ellipse cx="538" cy="31" rx="9" ry="6"/><ellipse cx="332" cy="36" rx="10" ry="7"/><ellipse cx="350" cy="21" rx="5" ry="3"/><ellipse cx="150" cy="28" rx="7" ry="5"/></g></g>
+        <g data-l="2"><g id="pick"><rect x="86" y="0" width="100" height="20" rx="10" fill="#527a34"/><rect x="92" y="3" width="88" height="11" rx="5.5" fill="#a5c46f"/></g><use href="#pick" x="107"/><use href="#pick" x="214"/><use href="#pick" x="321"/><use href="#pick" x="428"/></g>
+        <g data-l="1"><path fill="#efb02c" d="M76 6c60-12 110 6 170-2s110 8 170 0 120-6 206 4c8 2 8 14-2 14-22 0-26 2-30 14s-16 10-18 0-10-14-40-14-60 4-90 2-34 6-38 18-18 12-20 0-20-20-60-18-90 2-120 0-22 6-26 14-14 6-16-2-40-10-86-12c-12-2-12-16 0-18z"/></g>
+        <g data-l="0"><path fill="#d2914a" d="M60 74C52 24 120 0 190 0h320c70 0 138 24 130 74-1 8-6 12-14 12H74c-8 0-13-4-14-12z"/><path fill="#e8b36b" d="M92 40C112 18 150 9 196 9h300c40 0 84 8 106 28-30-12-64-16-106-16H196c-42 0-76 6-104 19z"/><path fill="#f3dcae" d="M60 72h580c0 9-5 14-14 14H74c-9 0-14-5-14-14z"/><g id="grill" fill="#8a4f1c" opacity="0"><path d="M150 14l22-6 34 56h-26z"/><path d="M256 6h24l34 58h-26z"/><path d="M364 5h24l34 59h-26z"/><path d="M472 6l24 1 34 57h-26z"/></g></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="h2m">
+    <div class="board">
+      <h2 id="h2m">Menu</h2>
+      <p class="board-sub">Sample prices</p>
+      <div id="items"></div>
+    </div>
+    <aside class="ticket" aria-labelledby="tH">
+      <h3 id="tH">Your order</h3>
+      <ul id="lines"><li class="empty">Nothing yet. Tap a plus.</li></ul>
+      <dl id="totals" hidden>
+        <div><dt>Subtotal</dt><dd id="sub"></dd></div>
+        <div><dt>Tax, 7%</dt><dd id="tax"></dd></div>
+        <div class="tot"><dt>Total</dt><dd id="tot"></dd></div>
+      </dl>
+      <button class="btn" id="place" type="button" disabled>Send to the window</button>
+      <p class="ticket-msg" id="msg" role="status"></p>
+    </aside>
+  </section>
+
+  <section class="week" id="week" aria-labelledby="h2w">
+    <h2 id="h2w">This week</h2>
+    <ol id="days"></ol>
+  </section>
+
+  <section class="cater" id="catering" aria-labelledby="h2k">
+    <div>
+      <h2 id="h2k">Bring the truck to you</h2>
+      <p class="lede">Offices, weddings, school nights, block parties. We park, press and pour for two hours.</p>
+      <p class="phone">(561) 555-0187</p>
+    </div>
+    <form class="quote" id="quote">
+      <label for="ppl">How many people? <output id="pplOut" for="ppl">60</output></label>
+      <input type="range" id="ppl" min="20" max="250" step="5" value="60" />
+      <fieldset>
+        <legend>What are they having?</legend>
+        <label class="opt"><input type="radio" name="p" value="9" /><span>Pastelitos and coffee</span></label>
+        <label class="opt"><input type="radio" name="p" value="17" checked /><span>Sandwich, side and coffee</span></label>
+        <label class="opt"><input type="radio" name="p" value="24" /><span>Everything on the board</span></label>
+      </fieldset>
+      <p class="price"><span id="est">$1,020</span> <small id="per">about $17 a person</small></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="frond.svg" alt="" width="54" height="80" />
+  <p><strong>Pan y Palma</strong> is made up, and so are its prices, stops and phone number. The truck wrap, this site and every drawing on it are practice work by Jacob Gonzales.</p>
+  <p><a href="/design#practice">See the truck wrap</a> <a href="/contact">Ask about a site like this</a></p>
+</footer>
+<script src="app.js?v=5" defer></script>
+</body>
+</html>

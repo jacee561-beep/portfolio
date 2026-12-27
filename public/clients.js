@@ -3,7 +3,7 @@
    Helpers ($, esc, ar, paintAR, pack, posterImg, durSec, durTC, timecode, wirePieces) come from common.js.
    Each shelf has its own anchor (#client-<slug>) so one client's page can be sent as a link. */
 
-const SKIP = new Set(["Self-Directed", "Private Client"]);   // not clients
+const SKIP = new Set(["Self-Directed", "Private Client", "Showreel"]);   // not clients
 const MIN = 5;                                                 // smaller sets stay in the main index
 
 const byClient = new Map();
@@ -15,9 +15,8 @@ REELS.forEach((r) => {
 const ordered = [...byClient.entries()].filter(([, l]) => l.length >= MIN).sort((a, b) => b[1].length - a[1].length);
 const slug = (s) => "client-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const CAT = new Map(CATEGORIES.map((c) => [c.id, c.label]));
-const pieces = ordered.reduce((n, [, l]) => n + l.length, 0);
 
-$("#count").textContent = `${ordered.length} clients, ${pieces} delivered pieces. Point at a piece to preview it, click to watch.`;
+$("#count").textContent = `The ${ordered.length} clients with five pieces or more, out of ${byClient.size} clients and shows. Point at a piece to preview it, click to watch.`;
 $("#jump").innerHTML = ordered.map(([client, list]) =>
   `<a class="chip" href="#${slug(client)}">${esc(client)} <i>${list.length}</i></a>`).join("");
 
@@ -43,7 +42,9 @@ const cols = (w) => (w >= 1100 ? 5 : w >= 760 ? 3 : 2);
 
 function fill(shelf, list, all) {
   const t = $(".tiles", shelf);
-  t.innerHTML = (all ? list : list.slice(0, FIRST)).map(tile).join("");
+  // the first five are taken from across the set, so a row never shows the same frame five times
+  const spread = Array.from({ length: Math.min(FIRST, list.length) }, (_, i) => list[Math.floor((i * list.length) / Math.min(FIRST, list.length))]);
+  t.innerHTML = (all ? list : spread).map(tile).join("");
   paintAR(t);
   pack(t, cols, 0.18);
 }

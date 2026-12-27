@@ -14,3 +14,6 @@
 
 /assets/photos-manifest.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/files/*
+  X-Robots-Tag: noindex

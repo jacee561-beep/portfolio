@@ -1,3 +1,4 @@
+// Left out on purpose: missy-1..3 and alissa-1..2, still on raw green screen. The files are kept.
 const PHOTOS = [
   { id: "pace-1", client: "Pace Center for Girls", title: "Nonprofit Photography", w: 1600, h: 1066 },
   { id: "pace-2", client: "Pace Center for Girls", title: "Nonprofit Photography", w: 1600, h: 1066 },
@@ -19,12 +20,7 @@ const PHOTOS = [
   { id: "roneet-2", client: "Roneet", title: "Headshot Session", w: 1600, h: 2146 },
   { id: "roneet-3", client: "Roneet", title: "Headshot Session", w: 1600, h: 2226 },
   { id: "roneet-4", client: "Roneet", title: "Headshot Session", w: 1600, h: 2026 },
-  { id: "alissa-1", client: "Alissa Foley", title: "Headshot Session", w: 1600, h: 2000 },
-  { id: "alissa-2", client: "Alissa Foley", title: "Headshot Session", w: 1600, h: 2000 },
   { id: "alissa-3", client: "Alissa Foley", title: "Headshot Session", w: 1600, h: 2000 },
   { id: "alissa-4", client: "Alissa Foley", title: "Headshot Session", w: 1600, h: 2000 },
-  { id: "missy-1", client: "Missy", title: "Headshot Session", w: 1600, h: 2000 },
-  { id: "missy-2", client: "Missy", title: "Headshot Session", w: 1600, h: 2000 },
-  { id: "missy-3", client: "Missy", title: "Headshot Session", w: 1600, h: 2000 },
   { id: "missy-4", client: "Missy", title: "Headshot Session", w: 1600, h: 2000 }
 ];

@@ -5,8 +5,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
   "compatibility_date": "2026-08-10",
+  // Only the contact form needs code (src/worker.js); every other URL is a static file.
+  "main": "src/worker.js",
+  "d1_databases": [
+    { "binding": "LEADS", "database_name": "portfolio-leads", "database_id": "ba2b1727-2632-4a47-896a-d9929d0afa67", "migrations_dir": "migrations" }
+  ],
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // unknown URLs get public/404.html (a "No signal" test card) with a real 404 status
     "not_found_handling": "404-page"
   },

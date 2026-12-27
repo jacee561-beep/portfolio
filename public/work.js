@@ -15,7 +15,7 @@
   const params = new URLSearchParams(location.search);
   const valid = new Set(WORK_FILTERS.map((f) => f.id));
   const state = {
-    s: valid.has(params.get("s")) ? params.get("s") : "all",
+    s: valid.has(params.get("s")) || params.get("s") === "all" ? params.get("s") : (params.get("q") || params.get("client") ? "all" : "picks"),
     q: params.get("q") || "",
     client: params.get("client") || "",
     shown: PAGE,
@@ -38,22 +38,24 @@
     return out;
   }
 
-  const count = (id) => id === "all"
-    ? REELS.length + WEB_WORK.length
-    : REELS.filter((r) => TAGS.get(r.id).has(id)).length + (id === "web" ? WEB_WORK.length : 0);
+  const picks = SELECTED.map((id) => REELS.find((r) => r.id === id)).filter(Boolean);
+  const count = (id) => id === "picks" ? picks.length - 1 : id === "all"
+    ? REELS.filter((r) => r.id !== "showreel").length + WEB_WORK.length
+    : REELS.filter((r) => r.id !== "showreel" && TAGS.get(r.id).has(id)).length + (id === "web" ? WEB_WORK.length : 0);
 
-  bar.innerHTML = [{ id: "all", label: "All work" }, ...WORK_FILTERS]
+  bar.innerHTML = [{ id: "picks", label: "Selected" }, { id: "all", label: "All work" }, ...WORK_FILTERS]
     .map((f) => `<button type="button" class="chip" data-s="${f.id}" aria-pressed="false">${esc(f.label)} <span class="chip-n">${count(f.id)}</span></button>`)
     .join("");
 
   function matches() {
     const q = state.q.trim().toLowerCase();
     const hit = (r) => !q || `${r.client} ${r.title} ${r.blurb || ""}`.toLowerCase().includes(q);
+    if (state.s === "picks") return { reels: picks.filter(hit), web: [] };
     let reels = REELS.filter((r) =>
       (state.s === "all" || TAGS.get(r.id).has(state.s)) &&
       (!state.client || r.client === state.client) && hit(r));
-    const picks = reels.filter((r) => pickRank.has(r.id)).sort((a, b) => pickRank.get(a.id) - pickRank.get(b.id));
-    reels = picks.concat(interleave(reels.filter((r) => !pickRank.has(r.id))));
+    const lead = reels.filter((r) => pickRank.has(r.id)).sort((a, b) => pickRank.get(a.id) - pickRank.get(b.id));
+    reels = lead.concat(interleave(reels.filter((r) => !pickRank.has(r.id))));
     const web = (state.s === "all" || state.s === "web") && !state.client
       ? WEB_WORK.filter((w) => !q || `${w.client} ${w.title}`.toLowerCase().includes(q)) : [];
     return { reels, web };
@@ -61,7 +63,7 @@
 
   function syncURL() {
     const p = new URLSearchParams();
-    if (state.s !== "all") p.set("s", state.s);
+    if (state.s !== "picks") p.set("s", state.s);
     if (state.q) p.set("q", state.q);
     if (state.client) p.set("client", state.client);
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
@@ -70,6 +72,7 @@
   function render(focusFrom) {
     const { reels, web } = matches();
     const total = reels.length + web.length;
+    const made = reels.filter((r) => r.id !== "showreel").length + web.length;   // the showreel is a sum of the others, not a piece
     // websites lead the Web filter; in All they come after the picks
     const items = state.s === "web"
       ? web.map((w) => ["w", w]).concat(reels.map((r) => ["r", r]))
@@ -77,9 +80,10 @@
           .concat(web.map((w) => ["w", w]), reels.slice(HOME_PICKS.length).map((r) => ["r", r]));
     const page = items.slice(0, state.shown);
     grid.innerHTML = page.length
-      ? `<ul class="wgrid">${page.map(([k, x]) => (k === "w" ? webCardHTML(x) : cardHTML(x))).join("")}</ul>`
+      ? gridHTML(page.map(([k, x]) => (k === "w" ? webCardHTML(x) : cardHTML(x))))
       : `<p class="empty">Nothing matches. <button type="button" class="btn-text" id="clearAll">Show all work</button></p>`;
-    countEl.textContent = `${total} ${total === 1 ? "piece" : "pieces"}`;
+    packGrid(grid);
+    countEl.textContent = `${made} ${made === 1 ? "piece" : "pieces"}`;
     moreWrap.hidden = total <= state.shown;
     moreBtn.textContent = `Load more (${total - Math.min(total, state.shown)} left)`;
     $$(".chip", bar).forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.s === state.s)));
@@ -89,7 +93,7 @@
       note.innerHTML = `Showing work for <b>${esc(state.client)}</b>. <button type="button" class="btn-text" id="clearClient">Show every client</button>`;
     }
     if (focusFrom != null) {
-      const btn = $$(".wc-btn", grid)[focusFrom];
+      const btn = $(`[data-pack="${focusFrom}"] .wc-btn`, grid);
       if (btn) btn.focus();
     }
     syncURL();
@@ -105,7 +109,7 @@
   let t = 0;
   search.addEventListener("input", () => {
     clearTimeout(t);
-    t = setTimeout(() => { state.q = search.value; state.shown = PAGE; render(); }, 150);
+    t = setTimeout(() => { state.q = search.value; if (state.q && state.s === "picks") state.s = "all"; state.shown = PAGE; render(); }, 150);
   });
   moreBtn.addEventListener("click", () => {
     const from = state.shown;

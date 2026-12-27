@@ -123,7 +123,7 @@ const SITE = {
     cameras: null,   // e.g. "Sony FX3 / a7S III, DJI"
     edit: "Premiere Pro, After Effects, DaVinci Resolve",
     threeD: "Blender",
-    delivers: "4K, vertical cutdowns, captions, colour and audio master",
+    delivers: "4K, vertical cutdowns, captions, color and audio master",
   },
 
   /* ---------- optional extras ----------

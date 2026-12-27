@@ -1,19 +1,27 @@
 // Portfolio content manifest — edit this to add/remove/reorder work.
 const REELS = [
+  {
+    id: "showreel",
+    category: "motion",
+    client: "Showreel",
+    title: "Showreel",
+    blurb: "Motion, reels, events, podcasts and design in 39 seconds.",
+    orientation: "landscape", accent: "#ff1f8f", w: 1920, h: 1080, dur: "0:39"
+  },
   // ---- Podcast & Talk Show ----
   {
     id: "nrg-manifold-highlight",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Manifold — Highlight Reel",
-    blurb: "Auto-captioned, speaker-tracked highlight cut from the Manifold episode.",
+    title: "Manifold: Highlight Reel",
+    blurb: "Captioned highlight that follows whoever is speaking, cut from the Manifold episode.",
     orientation: "portrait", accent: "#ecbc65", w: 1080, h: 1920, dur: "0:51"
   },
   {
     id: "nrg-manifold-reel",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Manifold — Speaker Reel",
+    title: "Manifold: Speaker Reel",
     blurb: "Multi-camera speaker tracking with animated captions.",
     orientation: "portrait", accent: "#e57106", w: 1080, h: 1920, dur: "0:32"
   },
@@ -21,7 +29,7 @@ const REELS = [
     id: "nrg-ep7",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 7 — Reel Cut",
+    title: "Episode 7: Reel Cut",
     blurb: "Story-driven highlight pulled from a 90-minute episode.",
     orientation: "portrait", accent: "#e56806", w: 1080, h: 1920, dur: "0:57"
   },
@@ -29,7 +37,7 @@ const REELS = [
     id: "nrg-ep8",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 8 — Reel Cut",
+    title: "Episode 8: Reel Cut",
     blurb: "Full-length highlight reel with clean pacing and captions.",
     orientation: "portrait", accent: "#33a7b8", w: 1080, h: 1920, dur: "1:33"
   },
@@ -37,7 +45,7 @@ const REELS = [
     id: "nrg-ep9",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 9 — Reel Cut",
+    title: "Episode 9: Reel Cut",
     blurb: "Two-speaker episode, cut for the strongest story beat.",
     orientation: "portrait", accent: "#e55106", w: 1080, h: 1920, dur: "0:58"
   },
@@ -45,7 +53,7 @@ const REELS = [
     id: "nrg-ep10",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 10 — Reel Cut",
+    title: "Episode 10: Reel Cut",
     blurb: "Sentence-aligned highlight clip, ready for social.",
     orientation: "portrait", accent: "#b66a35", w: 1080, h: 1920, dur: "1:06"
   },
@@ -53,7 +61,7 @@ const REELS = [
     id: "nrg-ep11",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 11 — Reel Cut",
+    title: "Episode 11: Reel Cut",
     blurb: "Punch-in zooms timed to the speaker's cadence.",
     orientation: "portrait", accent: "#e6b86b", w: 1080, h: 1920, dur: "0:44"
   },
@@ -61,7 +69,7 @@ const REELS = [
     id: "eqb2b-ep2",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 2 — Reel Cut",
+    title: "Episode 2: Reel Cut",
     blurb: "Branded podcast highlight reel with logo treatment.",
     orientation: "portrait", accent: "#b65035", w: 1080, h: 1920, dur: "0:58"
   },
@@ -77,7 +85,7 @@ const REELS = [
     id: "wjm-pizza",
     category: "podcast",
     client: "We Just Met",
-    title: "Pizza Date — Reel Cut",
+    title: "Pizza Date: Reel Cut",
     blurb: "Dating-show episode highlight, cut for pacing and punchlines.",
     orientation: "portrait", accent: "#e59a06", w: 1080, h: 1920, dur: "0:52"
   },
@@ -97,7 +105,7 @@ const REELS = [
     id: "sojourners-denise",
     category: "nonprofit",
     client: "Sojourners",
-    title: "Testimonial Reel — Denise Williams",
+    title: "Testimonial Reel: Denise Williams",
     blurb: "Personal-story testimonial cut for a nonprofit fundraising campaign.",
     orientation: "portrait", accent: "#e2085c", w: 1080, h: 1920, dur: "0:54"
   },
@@ -105,7 +113,7 @@ const REELS = [
     id: "childrens-harbor-reel1",
     category: "nonprofit",
     client: "Children's Harbor",
-    title: "Harbor Classic — Event Reel",
+    title: "Harbor Classic: Event Reel",
     blurb: "Golf-classic fundraiser highlight reel.",
     orientation: "portrait", accent: "#2d9ebd", w: 1080, h: 1920, dur: "1:03"
   },
@@ -113,7 +121,7 @@ const REELS = [
     id: "cch-golf-reel1",
     category: "nonprofit",
     client: "Clinics Can Help",
-    title: "Golf Tournament — Reel 1",
+    title: "Golf Tournament: Reel 1",
     blurb: "4K event coverage cut down into a shareable highlight.",
     orientation: "portrait", accent: "#cd931d", w: 1080, h: 1920, dur: "0:35"
   },
@@ -121,7 +129,7 @@ const REELS = [
     id: "literacy-coalition-recap",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Author Talk Series — Recap",
+    title: "Author Talk Series: Recap",
     blurb: "Event recap for a nonprofit speaker series.",
     orientation: "portrait", accent: "#3544b6", w: 720, h: 1280, dur: "1:00"
   },
@@ -140,7 +148,7 @@ const REELS = [
   {
     id: "insight-logo-animation",
     category: "motion",
-    client: "Insight",
+    client: "inSIGHT Education",
     title: "Logo Animation",
     blurb: "Custom brand logo reveal animation.",
     orientation: "landscape", accent: "#56fbe8", w: 1920, h: 1080, dur: "0:05"
@@ -155,9 +163,10 @@ const REELS = [
   },
   {
     id: "jacob-gonzales-sting",
+    hide: true,  // old name and old look
     category: "motion",
     client: "Self-Directed",
-    title: "Jacob Gonzales — Logo Sting",
+    title: "Jacob Gonzales: Logo Sting",
     blurb: "My own ident: SMPTE bars rise, fold into one line and the 3D wordmark flips up off it. Built and animated in Blender.",
     orientation: "landscape", accent: "#00C2D1", w: 1920, h: 1080, dur: "0:03"
   },
@@ -165,7 +174,7 @@ const REELS = [
     id: "cryptorubik-orb",
     category: "motion",
     client: "Self-Directed",
-    title: "Cryptorubik — Orb",
+    title: "Cryptorubik: Orb",
     blurb: "Spec concept spot: iridescent 3D orb, glitch transitions, and an animated brand mark.",
     orientation: "landscape", accent: "#2a06e9", w: 720, h: 720, dur: "0:08"
   },
@@ -173,7 +182,7 @@ const REELS = [
     id: "cryptorubik-spot",
     category: "motion",
     client: "Self-Directed",
-    title: "Cryptorubik — Concept Spot",
+    title: "Cryptorubik: Concept Spot",
     blurb: "Spec piece built around a Y2K interface pastiche, halftone selector and live price counter.",
     orientation: "landscape", accent: "#f8a947", w: 720, h: 720, dur: "0:10"
   },
@@ -181,7 +190,7 @@ const REELS = [
     id: "cryptorubik-market",
     category: "motion",
     client: "Self-Directed",
-    title: "Cryptorubik — Market",
+    title: "Cryptorubik: Market",
     blurb: "Spec animated market chart built on a curved CRT with scanlines and bloom.",
     orientation: "landscape", accent: "#e4167c", w: 704, h: 688, dur: "0:06"
   },
@@ -197,7 +206,7 @@ const REELS = [
     id: "cryptorubik-cube",
     category: "motion",
     client: "Self-Directed",
-    title: "Cryptorubik — Cube",
+    title: "Cryptorubik: Cube",
     blurb: "Spec 3D piece modelled and animated in Blender, finished in After Effects.",
     orientation: "portrait", accent: "#e56006", w: 720, h: 1280, dur: "0:06"
   },
@@ -231,7 +240,7 @@ const REELS = [
     id: "vertical-caption-reel",
     category: "social",
     client: "Private Client",
-    title: "Vertical Reel — Animated Captions",
+    title: "Vertical Reel: Animated Captions",
     blurb: "Hook-first vertical cut with word-by-word animated captions, from a fourteen-reel run.",
     orientation: "portrait", accent: "#f2d25e", w: 720, h: 1280, dur: "0:55"
   },
@@ -244,7 +253,7 @@ const REELS = [
     id: "nrg-ep1-hazel",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 1 (Hazel) — Reel Cut",
+    title: "Episode 1 (Hazel): Reel Cut",
     blurb: "Highlight reel cut from the Hazel episode.",
     orientation: "portrait", accent: "#fbfb56", w: 1080, h: 1920, dur: "0:42"
   },
@@ -252,7 +261,7 @@ const REELS = [
     id: "nrg-ep2-mike",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 2 (Mike) — Reel Cut",
+    title: "Episode 2 (Mike): Reel Cut",
     blurb: "Highlight reel cut from the Mike episode.",
     orientation: "portrait", accent: "#e59506", w: 1080, h: 1920, dur: "0:43"
   },
@@ -260,7 +269,7 @@ const REELS = [
     id: "nrg-ep4-mathilde",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 4 (Mathilde) — Reel Cut",
+    title: "Episode 4 (Mathilde): Reel Cut",
     blurb: "Highlight reel cut from the Mathilde episode.",
     orientation: "portrait", accent: "#cf721c", w: 1080, h: 1920, dur: "0:52"
   },
@@ -268,7 +277,7 @@ const REELS = [
     id: "nrg-ep5-scott",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 5 (Scott) — Reel Cut",
+    title: "Episode 5 (Scott): Reel Cut",
     blurb: "Highlight reel cut from the Scott episode.",
     orientation: "portrait", accent: "#cb6720", w: 1080, h: 1920, dur: "0:58"
   },
@@ -276,7 +285,7 @@ const REELS = [
     id: "nrg-ep6-tony",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 6 (Tony) — Reel Cut",
+    title: "Episode 6 (Tony): Reel Cut",
     blurb: "Highlight reel cut from the Tony episode.",
     orientation: "portrait", accent: "#fbfb56", w: 1080, h: 1920, dur: "0:51"
   },
@@ -284,7 +293,7 @@ const REELS = [
     id: "nrg-ep7-b",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 7 — Reel Cut II",
+    title: "Episode 7: Reel Cut II",
     blurb: "A second highlight pulled from the same episode.",
     orientation: "portrait", accent: "#d26c19", w: 1080, h: 1920, dur: "0:36"
   },
@@ -292,7 +301,7 @@ const REELS = [
     id: "nrg-ep8-b",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 8 — Reel Cut II",
+    title: "Episode 8: Reel Cut II",
     blurb: "A second highlight pulled from the same episode.",
     orientation: "portrait", accent: "#bf6d2b", w: 1080, h: 1920, dur: "0:37"
   },
@@ -300,7 +309,7 @@ const REELS = [
     id: "nrg-ep9-b",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 9 — Reel Cut II",
+    title: "Episode 9: Reel Cut II",
     blurb: "A second highlight pulled from the same episode.",
     orientation: "portrait", accent: "#dd520e", w: 1080, h: 1920, dur: "0:37"
   },
@@ -308,7 +317,7 @@ const REELS = [
     id: "nrg-ep10-b",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 10 — Reel Cut II",
+    title: "Episode 10: Reel Cut II",
     blurb: "A second highlight pulled from the same episode.",
     orientation: "portrait", accent: "#dd670e", w: 1080, h: 1920, dur: "1:06"
   },
@@ -316,7 +325,7 @@ const REELS = [
     id: "nrg-ep11-b",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Episode 11 — Reel Cut II",
+    title: "Episode 11: Reel Cut II",
     blurb: "A second highlight pulled from the same episode.",
     orientation: "portrait", accent: "#b64f35", w: 1080, h: 1920, dur: "0:28"
   },
@@ -324,7 +333,7 @@ const REELS = [
     id: "cwk-solo-1",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Solo — You Cannot Grow and Stay Comfortable",
+    title: "Solo: You Cannot Grow and Stay Comfortable",
     blurb: "Solo-format episode segment cut for social.",
     orientation: "portrait", accent: "#d0775b", w: 1080, h: 1920, dur: "0:29"
   },
@@ -332,7 +341,7 @@ const REELS = [
     id: "cwk-solo-2",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Solo — Courage Shows Up After You Act",
+    title: "Solo: Courage Shows Up After You Act",
     blurb: "Solo-format episode segment cut for social.",
     orientation: "portrait", accent: "#ce7558", w: 1080, h: 1920, dur: "0:48"
   },
@@ -340,7 +349,7 @@ const REELS = [
     id: "cwk-solo-3",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Solo — AI Isn't Your Biggest Problem",
+    title: "Solo: AI Isn't Your Biggest Problem",
     blurb: "Solo-format episode segment cut for social.",
     orientation: "portrait", accent: "#d44a17", w: 1080, h: 1920, dur: "1:04"
   },
@@ -348,7 +357,7 @@ const REELS = [
     id: "cwk-debbie-1",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Guest Episode — Debbie, Clip 1",
+    title: "Guest Episode: Debbie, Clip 1",
     blurb: "Guest-episode highlight cut for social.",
     orientation: "portrait", accent: "#fbc756", w: 1080, h: 1920, dur: "0:54"
   },
@@ -356,7 +365,7 @@ const REELS = [
     id: "cwk-debbie-2",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Guest Episode — Debbie, Clip 2",
+    title: "Guest Episode: Debbie, Clip 2",
     blurb: "Guest-episode highlight cut for social.",
     orientation: "portrait", accent: "#fbfb56", w: 1080, h: 1920, dur: "0:33"
   },
@@ -364,7 +373,7 @@ const REELS = [
     id: "cwk-debbie-3",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Guest Episode — Debbie, Clip 3",
+    title: "Guest Episode: Debbie, Clip 3",
     blurb: "Guest-episode highlight cut for social.",
     orientation: "portrait", accent: "#dc4e0e", w: 1080, h: 1920, dur: "0:45"
   },
@@ -372,7 +381,7 @@ const REELS = [
     id: "cwk-ep1-5-a",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 1.5 — Reel 1",
+    title: "Episode 1.5: Reel 1",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#d07e5d", w: 1080, h: 1920, dur: "0:42"
   },
@@ -380,7 +389,7 @@ const REELS = [
     id: "cwk-ep1-5-b",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 1.5 — Reel 2",
+    title: "Episode 1.5: Reel 2",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#fbfb56", w: 1080, h: 1920, dur: "0:37"
   },
@@ -388,7 +397,7 @@ const REELS = [
     id: "cwk-ep2-a",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 2 — Reel 1",
+    title: "Episode 2: Reel 1",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#e50680", w: 1080, h: 1920, dur: "0:52"
   },
@@ -396,7 +405,7 @@ const REELS = [
     id: "cwk-ep2-b",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 2 — Reel 2",
+    title: "Episode 2: Reel 2",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#e50681", w: 1080, h: 1920, dur: "0:52"
   },
@@ -404,7 +413,7 @@ const REELS = [
     id: "cwk-ep3-a",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 3 — Reel 1",
+    title: "Episode 3: Reel 1",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#b66335", w: 1080, h: 1920, dur: "0:36"
   },
@@ -412,7 +421,7 @@ const REELS = [
     id: "cwk-ep3-b",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 3 — Reel 2",
+    title: "Episode 3: Reel 2",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#b65f35", w: 1080, h: 1920, dur: "0:52"
   },
@@ -420,7 +429,7 @@ const REELS = [
     id: "cwk-ep5-a",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 5 — Reel 1",
+    title: "Episode 5: Reel 1",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#d88679", w: 1080, h: 1920, dur: "0:54"
   },
@@ -428,7 +437,7 @@ const REELS = [
     id: "cwk-ep5-b",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 5 — Reel 2",
+    title: "Episode 5: Reel 2",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#eb6568", w: 1080, h: 1920, dur: "0:51"
   },
@@ -436,7 +445,7 @@ const REELS = [
     id: "cwk-ep6-a",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 6 — Clip 1",
+    title: "Episode 6: Clip 1",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#e50682", w: 1080, h: 1920, dur: "0:42"
   },
@@ -444,7 +453,7 @@ const REELS = [
     id: "cwk-ep6-b",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 6 — Clip 2",
+    title: "Episode 6: Clip 2",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#fb56fb", w: 1080, h: 1920, dur: "0:37"
   },
@@ -452,7 +461,7 @@ const REELS = [
     id: "cwk-ep6-c",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 6 — Clip 3",
+    title: "Episode 6: Clip 3",
     blurb: "Episode highlight reel cut for social.",
     orientation: "portrait", accent: "#3e06e5", w: 1080, h: 1920, dur: "0:40"
   },
@@ -468,7 +477,7 @@ const REELS = [
     id: "eqb2b-ep2-b",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 2 — Reel Cut II",
+    title: "Episode 2: Reel Cut II",
     blurb: "Branded podcast highlight reel with logo treatment.",
     orientation: "portrait", accent: "#c96246", w: 1080, h: 1920, dur: "0:53"
   },
@@ -476,7 +485,7 @@ const REELS = [
     id: "eqb2b-ep2-c",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 2 — Reel Cut III",
+    title: "Episode 2: Reel Cut III",
     blurb: "Branded podcast highlight reel with logo treatment.",
     orientation: "portrait", accent: "#d4876c", w: 1080, h: 1920, dur: "0:53"
   },
@@ -484,7 +493,7 @@ const REELS = [
     id: "eqb2b-ep3-a",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 3 — Clip 1",
+    title: "Episode 3: Clip 1",
     blurb: "Podcast episode highlight cut for social.",
     orientation: "portrait", accent: "#b84e33", w: 1080, h: 1920, dur: "0:53"
   },
@@ -492,7 +501,7 @@ const REELS = [
     id: "eqb2b-ep3-b",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 3 — Clip 2",
+    title: "Episode 3: Clip 2",
     blurb: "Podcast episode highlight cut for social.",
     orientation: "portrait", accent: "#ce6d1c", w: 1080, h: 1920, dur: "0:38"
   },
@@ -500,7 +509,7 @@ const REELS = [
     id: "eqb2b-ep4-a",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 4 — Clip 1",
+    title: "Episode 4: Clip 1",
     blurb: "Podcast episode highlight cut for social.",
     orientation: "portrait", accent: "#2642c5", w: 1080, h: 1920, dur: "0:42"
   },
@@ -508,7 +517,7 @@ const REELS = [
     id: "eqb2b-ep4-b",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 4 — Clip 2",
+    title: "Episode 4: Clip 2",
     blurb: "Podcast episode highlight cut for social.",
     orientation: "portrait", accent: "#bf5838", w: 1080, h: 1920, dur: "0:43"
   },
@@ -516,7 +525,7 @@ const REELS = [
     id: "wjm-sep25",
     category: "podcast",
     client: "We Just Met",
-    title: "Sep 25th Episode — Reel",
+    title: "Sep 25th Episode: Reel",
     blurb: "Dating-show episode highlight, cut for pacing and punchlines.",
     orientation: "portrait", accent: "#b64b35", w: 1080, h: 1920, dur: "0:31"
   },
@@ -524,7 +533,7 @@ const REELS = [
     id: "wjm-jan14",
     category: "podcast",
     client: "We Just Met",
-    title: "Jan 14th Episode — Reel",
+    title: "Jan 14th Episode: Reel",
     blurb: "Dating-show episode highlight, cut for pacing and punchlines.",
     orientation: "portrait", accent: "#d52415", w: 1080, h: 1920, dur: "1:25"
   },
@@ -548,7 +557,7 @@ const REELS = [
     id: "phelps-reel-1",
     category: "corporate",
     client: "Phelps Media Group",
-    title: "Equestrian PR — Reel 1",
+    title: "Equestrian PR: Reel 1",
     blurb: "PR/brand reel for an equestrian media agency.",
     orientation: "portrait", accent: "#d16d19", w: 1080, h: 1920, dur: "0:47"
   },
@@ -556,7 +565,7 @@ const REELS = [
     id: "phelps-reel-2",
     category: "corporate",
     client: "Phelps Media Group",
-    title: "Equestrian PR — Reel 2",
+    title: "Equestrian PR: Reel 2",
     blurb: "PR/brand reel for an equestrian media agency.",
     orientation: "portrait", accent: "#b66c35", w: 1080, h: 1920, dur: "0:40"
   },
@@ -564,7 +573,7 @@ const REELS = [
     id: "phelps-reel-3",
     category: "corporate",
     client: "Phelps Media Group",
-    title: "Equestrian PR — Reel 3",
+    title: "Equestrian PR: Reel 3",
     blurb: "PR/brand reel for an equestrian media agency.",
     orientation: "portrait", accent: "#d57816", w: 1080, h: 1920, dur: "0:48"
   },
@@ -572,7 +581,7 @@ const REELS = [
     id: "sparked-rethink",
     category: "corporate",
     client: "Sparked",
-    title: "Campaign Spot — Rethink Fund",
+    title: "Campaign Spot: Rethink Fund",
     blurb: "30-second branded campaign spot.",
     orientation: "landscape", accent: "#da9777", w: 1920, h: 1080, dur: "0:34"
   },
@@ -580,7 +589,7 @@ const REELS = [
     id: "sparked-how-it-works",
     category: "corporate",
     client: "Sparked",
-    title: "Campaign Spot — How It Works",
+    title: "Campaign Spot: How It Works",
     blurb: "30-second branded campaign spot.",
     orientation: "landscape", accent: "#3be199", w: 1920, h: 1080, dur: "0:46"
   },
@@ -588,7 +597,7 @@ const REELS = [
     id: "sparked-thank-you",
     category: "corporate",
     client: "Sparked",
-    title: "Campaign Spot — Thank You",
+    title: "Campaign Spot: Thank You",
     blurb: "30-second branded campaign spot.",
     orientation: "landscape", accent: "#d89879", w: 1920, h: 1080, dur: "0:45"
   },
@@ -596,7 +605,7 @@ const REELS = [
     id: "sparked-school-leaders",
     category: "corporate",
     client: "Sparked",
-    title: "Campaign Spot — School Leaders",
+    title: "Campaign Spot: School Leaders",
     blurb: "60-second branded campaign spot.",
     orientation: "landscape", accent: "#bb5930", w: 1920, h: 1080, dur: "1:07"
   },
@@ -636,7 +645,7 @@ const REELS = [
     id: "sojourners-gail",
     category: "nonprofit",
     client: "Sojourners",
-    title: "Testimonial Reel — Gail Forrester",
+    title: "Testimonial Reel: Gail Forrester",
     blurb: "Personal-story testimonial cut for a nonprofit fundraising campaign.",
     orientation: "portrait", accent: "#e50661", w: 1080, h: 1920, dur: "1:12"
   },
@@ -644,7 +653,7 @@ const REELS = [
     id: "sojourners-katrina",
     category: "nonprofit",
     client: "Sojourners",
-    title: "Testimonial Reel — Katrina Long Robinson",
+    title: "Testimonial Reel: Katrina Long Robinson",
     blurb: "Personal-story testimonial cut for a nonprofit fundraising campaign.",
     orientation: "portrait", accent: "#de590d", w: 1080, h: 1920, dur: "0:46"
   },
@@ -652,7 +661,7 @@ const REELS = [
     id: "sojourners-myiah",
     category: "nonprofit",
     client: "Sojourners",
-    title: "Testimonial Reel — Myiah White",
+    title: "Testimonial Reel: Myiah White",
     blurb: "Personal-story testimonial cut for a nonprofit fundraising campaign.",
     orientation: "portrait", accent: "#e5065d", w: 1080, h: 1920, dur: "0:35"
   },
@@ -660,7 +669,7 @@ const REELS = [
     id: "sojourners-sheila",
     category: "nonprofit",
     client: "Sojourners",
-    title: "Testimonial Reel — Sheila Palacios",
+    title: "Testimonial Reel: Sheila Palacios",
     blurb: "Personal-story testimonial cut for a nonprofit fundraising campaign.",
     orientation: "portrait", accent: "#e53906", w: 1080, h: 1920, dur: "0:53"
   },
@@ -668,7 +677,7 @@ const REELS = [
     id: "sojourners-linda",
     category: "nonprofit",
     client: "Sojourners",
-    title: "Testimonial Reel — Linda Long",
+    title: "Testimonial Reel: Linda Long",
     blurb: "Personal-story testimonial cut for a nonprofit fundraising campaign.",
     orientation: "portrait", accent: "#b66535", w: 1080, h: 1920, dur: "1:42"
   },
@@ -676,7 +685,7 @@ const REELS = [
     id: "sojourners-onething",
     category: "nonprofit",
     client: "Sojourners",
-    title: "Testimonial Reel — One Thing",
+    title: "Testimonial Reel: One Thing",
     blurb: "Personal-story testimonial cut for a nonprofit fundraising campaign.",
     orientation: "portrait", accent: "#fb56bc", w: 720, h: 1280, dur: "2:09"
   },
@@ -684,7 +693,7 @@ const REELS = [
     id: "childrens-harbor-reel2",
     category: "nonprofit",
     client: "Children's Harbor",
-    title: "Harbor Classic — Event Reel 2",
+    title: "Harbor Classic: Event Reel 2",
     blurb: "Golf-classic fundraiser highlight reel.",
     orientation: "portrait", accent: "#9379d8", w: 1080, h: 1920, dur: "1:43"
   },
@@ -700,7 +709,7 @@ const REELS = [
     id: "promisefund-event",
     category: "nonprofit",
     client: "Promisefund",
-    title: "Gala — Event Video",
+    title: "Gala: Event Video",
     blurb: "Compiled highlight video from a nonprofit gala.",
     orientation: "landscape", accent: "#e506d7", w: 1920, h: 1080, dur: "1:01"
   },
@@ -708,7 +717,7 @@ const REELS = [
     id: "promisefund-c433",
     category: "nonprofit",
     client: "Promisefund",
-    title: "Gala — Moment 1",
+    title: "Gala: Moment 1",
     blurb: "Event-coverage moment from a nonprofit gala.",
     orientation: "landscape", accent: "#6b5ff1", w: 1920, h: 1080, dur: "0:13"
   },
@@ -716,7 +725,7 @@ const REELS = [
     id: "promisefund-c437",
     category: "nonprofit",
     client: "Promisefund",
-    title: "Gala — Moment 2",
+    title: "Gala: Moment 2",
     blurb: "Event-coverage moment from a nonprofit gala.",
     orientation: "landscape", accent: "#a8fb56", w: 1920, h: 1080, dur: "0:18"
   },
@@ -740,7 +749,7 @@ const REELS = [
     id: "sixtysecs-teresa",
     category: "nonprofit",
     client: "60 Seconds",
-    title: "Testimonial — Teresa Bairos",
+    title: "Testimonial: Teresa Bairos",
     blurb: "Short-form testimonial interview.",
     orientation: "portrait", accent: "#ed5977", w: 1080, h: 1920, dur: "0:24"
   },
@@ -748,7 +757,7 @@ const REELS = [
     id: "sixtysecs-kayla",
     category: "nonprofit",
     client: "60 Seconds",
-    title: "Testimonial — Kayla Irby",
+    title: "Testimonial: Kayla Irby",
     blurb: "Short-form testimonial interview.",
     orientation: "portrait", accent: "#fbfb56", w: 1080, h: 1920, dur: "0:28"
   },
@@ -756,7 +765,7 @@ const REELS = [
     id: "sixtysecs-suzanne",
     category: "nonprofit",
     client: "60 Seconds",
-    title: "Testimonial — Suzanne Spencer, Ed.D.",
+    title: "Testimonial: Suzanne Spencer, Ed.D.",
     blurb: "Short-form testimonial interview.",
     orientation: "portrait", accent: "#d88779", w: 1080, h: 1920, dur: "0:29"
   },
@@ -764,7 +773,7 @@ const REELS = [
     id: "sixtysecs-samiyah",
     category: "nonprofit",
     client: "60 Seconds",
-    title: "Testimonial — Samiyah",
+    title: "Testimonial: Samiyah",
     blurb: "Short-form testimonial interview.",
     orientation: "portrait", accent: "#e30726", w: 1080, h: 1920, dur: "0:30"
   },
@@ -772,14 +781,14 @@ const REELS = [
     id: "sixtysecs-lara",
     category: "nonprofit",
     client: "60 Seconds",
-    title: "Testimonial — Lara Pinheiro",
+    title: "Testimonial: Lara Pinheiro",
     blurb: "Short-form testimonial interview.",
     orientation: "portrait", accent: "#c64925", w: 1080, h: 1920, dur: "0:30"
   },
   {
     id: "hona-recap",
     category: "nonprofit",
-    client: "HONA",
+    client: "HONA Awards",
     title: "Event Recap Reel",
     blurb: "Nonprofit event-coverage highlight reel.",
     orientation: "portrait", accent: "#e56706", w: 1080, h: 1920, dur: "0:36"
@@ -804,7 +813,7 @@ const REELS = [
     id: "dr-ann-3-intro1",
     category: "social",
     client: "Dr. Ann",
-    title: "Intro Series — Part 1",
+    title: "Intro Series: Part 1",
     blurb: "Vertical branded intro segment.",
     orientation: "portrait", accent: "#d98777", w: 1080, h: 1920, dur: "0:07"
   },
@@ -812,7 +821,7 @@ const REELS = [
     id: "dr-ann-3-intro2",
     category: "social",
     client: "Dr. Ann",
-    title: "Intro Series — Part 2",
+    title: "Intro Series: Part 2",
     blurb: "Vertical branded intro segment.",
     orientation: "portrait", accent: "#f5785c", w: 1080, h: 1920, dur: "0:04"
   },
@@ -918,7 +927,7 @@ const REELS = [
   {
     id: "insight-ite-intro",
     category: "motion",
-    client: "Insight",
+    client: "inSIGHT Education",
     title: "ITE Program Intro",
     blurb: "Animated title sequence for a nonprofit program.",
     orientation: "landscape", accent: "#b63535", w: 1280, h: 720, dur: "0:25"
@@ -972,6 +981,22 @@ const REELS = [
     orientation: "landscape", accent: "#56fbfb", w: 1280, h: 720, dur: "0:04"
   },
   {
+    id: "t1-cad-film",
+    category: "motion",
+    client: "The Unordinary Depot",
+    title: "T1 Train Horn, Product Film",
+    blurb: "3D product film in Blender, from the same CAD files that print the horn.",
+    orientation: "landscape", accent: "#3a4450", w: 1920, h: 1080, dur: "0:14", year: 2026
+  },
+  {
+    id: "jiveh-sign-film",
+    category: "motion",
+    client: "Jiveh Aesthetics",
+    title: "Reception Sign, 3D Preview",
+    blurb: "3D preview of the new reception sign, built in Blender from the final logo files.",
+    orientation: "landscape", accent: "#a97e47", w: 1920, h: 1080, dur: "0:07", year: 2026
+  },
+  {
     id: "tht-plane-intro",
     category: "motion",
     client: "Travel Hacker Teddy",
@@ -1014,7 +1039,7 @@ const REELS = [
 
   // ==== Round 6: HONA awards package, Wellington Bay testimonials, virtual cards ====
 
-  // ==== Round 7: H: PORTABLE1 — Uncoordinated, Super Fit Champs, Tennis with Ema, KHS ====
+  // ==== Round 7: H: PORTABLE1 — Uncoordinated, Super Fit Champs, Tennis with Ema ====
 
   // ==== Round 8: deliverables hidden in DUMP archive folders ====
   {
@@ -1029,7 +1054,7 @@ const REELS = [
     id: "insight-brand-outro",
     category: "motion",
     client: "inSIGHT Education",
-    title: "Brand Story — Outro",
+    title: "Brand Story: Outro",
     blurb: "Animated outro from the brand story film.",
     orientation: "landscape", accent: "#35a9b6", w: 1280, h: 720, dur: "1:55"
   },
@@ -1048,7 +1073,7 @@ const REELS = [
     id: "nrg-manifold-episode",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Manifold — Full Episode (excerpt)",
+    title: "Manifold: Full Episode (excerpt)",
     blurb: "Excerpt from the full 1h48m multi-camera episode.",
     orientation: "landscape", accent: "#efbc61", w: 1280, h: 720, dur: "1:15"
   },
@@ -1056,7 +1081,7 @@ const REELS = [
     id: "cwk-ep6-episode",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Episode 6 — Full Show (excerpt)",
+    title: "Episode 6: Full Show (excerpt)",
     blurb: "Excerpt from the full 31-minute episode.",
     orientation: "landscape", accent: "#b66335", w: 1280, h: 720, dur: "1:15"
   },
@@ -1064,7 +1089,7 @@ const REELS = [
     id: "sojourners-podcast-episode",
     category: "podcast",
     client: "Sojourners",
-    title: "Podcast — Full Episode (excerpt)",
+    title: "Podcast: Full Episode (excerpt)",
     blurb: "Excerpt from the full 35-minute episode.",
     orientation: "landscape", accent: "#b6356f", w: 1280, h: 720, dur: "1:15"
   },
@@ -1072,7 +1097,7 @@ const REELS = [
     id: "kerrigan-podcast-episode",
     category: "podcast",
     client: "Dwayne Kerrigan",
-    title: "Podcast — Full Episode (excerpt)",
+    title: "Podcast: Full Episode (excerpt)",
     blurb: "Excerpt from a 2h13m multi-camera episode.",
     orientation: "landscape", accent: "#e50606", w: 1280, h: 720, dur: "1:15"
   },
@@ -1080,7 +1105,7 @@ const REELS = [
     id: "eqb2b-ep4-episode",
     category: "podcast",
     client: "EQB2B",
-    title: "Episode 4 — Full Show (excerpt)",
+    title: "Episode 4: Full Show (excerpt)",
     blurb: "Excerpt from the full 52-minute branded episode.",
     orientation: "landscape", accent: "#2406e5", w: 1280, h: 720, dur: "1:15"
   },
@@ -1088,7 +1113,7 @@ const REELS = [
     id: "csc-episode",
     category: "nonprofit",
     client: "Children's Services Council",
-    title: "Episode — Full Show (excerpt)",
+    title: "Episode: Full Show (excerpt)",
     blurb: "Excerpt from a 30-minute nonprofit episode.",
     orientation: "landscape", accent: "#c66e25", w: 1280, h: 720, dur: "1:15"
   },
@@ -1096,7 +1121,7 @@ const REELS = [
     id: "wjm-gale-episode",
     category: "podcast",
     client: "We Just Met",
-    title: "Gale — Full Episode (excerpt)",
+    title: "Gale: Full Episode (excerpt)",
     blurb: "Excerpt from the full 48-minute dating-show episode.",
     orientation: "landscape", accent: "#e54c06", w: 1280, h: 720, dur: "1:15"
   },
@@ -1104,7 +1129,7 @@ const REELS = [
     id: "phelps-tim-dutta-film",
     category: "corporate",
     client: "Phelps Media Group",
-    title: "Tim Dutta — Feature Film (excerpt)",
+    title: "Tim Dutta: Feature Film (excerpt)",
     blurb: "Excerpt from a long-form equestrian feature.",
     orientation: "landscape", accent: "#06e50e", w: 1280, h: 720, dur: "1:15"
   },
@@ -1112,7 +1137,7 @@ const REELS = [
     id: "adrian-rmante-episode",
     category: "podcast",
     client: "Adrian R'Mante",
-    title: "Podcast — Full Episode (excerpt)",
+    title: "Podcast: Full Episode (excerpt)",
     blurb: "Excerpt from a full-length interview episode.",
     orientation: "landscape", accent: "#b65c35", w: 1280, h: 720, dur: "1:15"
   },
@@ -1120,7 +1145,7 @@ const REELS = [
     id: "rtdb-ep8-episode",
     category: "podcast",
     client: "RTDB",
-    title: "Episode 8 — Full Show (excerpt)",
+    title: "Episode 8: Full Show (excerpt)",
     blurb: "Excerpt from a full-length episode.",
     orientation: "landscape", accent: "#2a6dc1", w: 1280, h: 720, dur: "1:15"
   },
@@ -1128,7 +1153,7 @@ const REELS = [
     id: "zoey-30f30-episode",
     category: "podcast",
     client: "Zoey Nguyen",
-    title: "30 for 30 — Episode 1 (excerpt)",
+    title: "30 for 30: Episode 1 (excerpt)",
     blurb: "Excerpt from the full 31-minute episode.",
     orientation: "landscape", accent: "#b66b35", w: 1280, h: 720, dur: "1:15"
   },
@@ -1136,7 +1161,7 @@ const REELS = [
     id: "elite-protocol-episode",
     category: "podcast",
     client: "Elite Protocol",
-    title: "Episode 1 — Full Show (excerpt)",
+    title: "Episode 1: Full Show (excerpt)",
     blurb: "Excerpt from a full-length episode.",
     orientation: "landscape", accent: "#d88279", w: 1280, h: 720, dur: "1:15"
   },
@@ -1145,7 +1170,7 @@ const REELS = [
     id: "m-001-the-nrg-pod-ep8-reel-13",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#937475", w: 720, h: 1280, dur: "0:52"
@@ -1154,7 +1179,7 @@ const REELS = [
     id: "m-002-the-nrg-pod-ep8-reel-09",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#996c68", w: 720, h: 1280, dur: "0:37"
@@ -1163,7 +1188,7 @@ const REELS = [
     id: "m-003-the-nrg-pod-ep8-reel-07",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 3",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#9d7573", w: 720, h: 1280, dur: "0:34"
@@ -1172,7 +1197,7 @@ const REELS = [
     id: "m-004-the-nrg-pod-clip-c53e6b",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 4",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a46140", w: 720, h: 1280, dur: "0:36"
@@ -1181,7 +1206,7 @@ const REELS = [
     id: "m-005-the-nrg-pod-clip-982ffd",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 5",
+    title: "Reel 5",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#b06534", w: 720, h: 1280, dur: "0:58"
@@ -1190,7 +1215,7 @@ const REELS = [
     id: "m-006-the-nrg-pod-clip-f96a74",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 6",
+    title: "Reel 6",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#ae6436", w: 720, h: 1280, dur: "0:46"
@@ -1199,7 +1224,7 @@ const REELS = [
     id: "m-007-the-nrg-pod-clip-9045c5",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 7",
+    title: "Reel 7",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#7c534c", w: 720, h: 1280, dur: "0:46"
@@ -1208,7 +1233,7 @@ const REELS = [
     id: "m-008-the-nrg-pod-clip-a080a2",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 8",
+    title: "Reel 8",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a15d39", w: 720, h: 1280, dur: "1:05"
@@ -1217,7 +1242,7 @@ const REELS = [
     id: "m-009-the-nrg-pod-clip-a21283",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 9",
+    title: "Reel 9",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#854e42", w: 720, h: 1280, dur: "0:33"
@@ -1226,7 +1251,7 @@ const REELS = [
     id: "m-010-the-nrg-pod-strip-down-and-just-start-swimming-because-we-wo",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Strip Down and Just Start Swimming Because We Would Be Fol",
+    title: "Strip Down and Just Start Swimming",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#9d6447", w: 720, h: 1280, dur: "0:37"
@@ -1235,7 +1260,7 @@ const REELS = [
     id: "m-011-the-nrg-pod-clip-cb9f8c",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 10",
+    title: "Reel 10",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a17474", w: 720, h: 1280, dur: "0:47"
@@ -1244,7 +1269,7 @@ const REELS = [
     id: "m-012-the-nrg-pod-clip-884bdb",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 11",
+    title: "Reel 11",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a0716d", w: 720, h: 1280, dur: "0:56"
@@ -1262,7 +1287,7 @@ const REELS = [
     id: "m-014-the-nrg-pod-reel-3-tony",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 12",
+    title: "Reel 12",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#9c5928", w: 720, h: 1280, dur: "0:38"
@@ -1271,7 +1296,7 @@ const REELS = [
     id: "m-016-the-nrg-pod-reel-2-tony",
     category: "podcast",
     client: "NRG Podcast",
-    title: "NRG Podcast reel 14",
+    title: "Reel 13",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#93532a", w: 720, h: 1280, dur: "0:40"
@@ -1280,7 +1305,7 @@ const REELS = [
     id: "m-020-the-nrg-pod-reel-4-play-wherever-you-are-teamwork",
     category: "podcast",
     client: "NRG Podcast",
-    title: "Reel 4 Play Wherever You Are (teamwork",
+    title: "Play Wherever You Are",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#af8776", w: 720, h: 1280, dur: "0:58"
@@ -1289,7 +1314,7 @@ const REELS = [
     id: "m-109-bugsy-bugsy-dec-16-what-brought-the-formosan-termites",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 16: What Brought The Formosan Termites",
+    title: "What Brought the Formosan Termites",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#536288", w: 720, h: 1280, dur: "1:06"
@@ -1298,7 +1323,7 @@ const REELS = [
     id: "m-111-bugsy-bugsy-dec-11-three-companies-five-minutes",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 11: Three Companies Five Minutes",
+    title: "Three Companies, Five Minutes",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#654644", w: 720, h: 1280, dur: "0:48"
@@ -1307,7 +1332,7 @@ const REELS = [
     id: "m-113-bugsy-bugsy-dec-18-sealed-up-to-wazoo-still-getting-rats",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 18: Sealed Up To Wazoo Still Getting Rats",
+    title: "Sealed Up and Still Getting Rats",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#ac8b93", w: 720, h: 1280, dur: "0:25"
@@ -1316,7 +1341,7 @@ const REELS = [
     id: "m-115-bugsy-bugsy-dec-17-im-not-david-blaine-its-just-biology",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 17: Im Not David Blaine Its Just Biology",
+    title: "I'm Not David Blaine, It's Just Biology",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a4705d", w: 720, h: 1280, dur: "0:47"
@@ -1325,7 +1350,7 @@ const REELS = [
     id: "m-117-bugsy-bugsy-dec-12-the-best-rat-bait",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 12: The Best Rat Bait",
+    title: "The Best Rat Bait",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#796069", w: 720, h: 1280, dur: "0:44"
@@ -1334,7 +1359,7 @@ const REELS = [
     id: "m-119-bugsy-bugsy-dec-07-rats-hug-walls",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 07: Rats Hug Walls",
+    title: "Rats Hug Walls",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#643a28", w: 720, h: 1280, dur: "0:37"
@@ -1343,7 +1368,7 @@ const REELS = [
     id: "m-121-bugsy-bugsy-dec-04-why-the-rats-picked-this-house",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 04: Why The Rats Picked This House",
+    title: "Why the Rats Picked This House",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#7d7979", w: 720, h: 1280, dur: "0:40"
@@ -1352,7 +1377,7 @@ const REELS = [
     id: "m-123-bugsy-bugsy-dec-15-the-vent-cap-a-plumber-can-pop-off",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 15: The Vent Cap A Plumber Can Pop Off",
+    title: "The Vent Cap a Plumber Can Pop Off",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#9a916f", w: 720, h: 1280, dur: "0:20"
@@ -1361,7 +1386,7 @@ const REELS = [
     id: "m-125-bugsy-bugsy-dec-14-the-rub-marks-rats-leave-behind",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 14: The Rub Marks Rats Leave Behind",
+    title: "The Rub Marks Rats Leave Behind",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#abafb2", w: 720, h: 1280, dur: "0:38"
@@ -1370,7 +1395,7 @@ const REELS = [
     id: "m-127-bugsy-bugsy-dec-13-the-sewer-trifecta",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 13: The Sewer Trifecta",
+    title: "The Sewer Trifecta",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#51653d", w: 720, h: 1280, dur: "0:32"
@@ -1379,7 +1404,7 @@ const REELS = [
     id: "m-129-bugsy-bugsy-dec-10-a-big-headed-ant-trail-on-the-wall",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 10: A Big Headed Ant Trail On The Wall",
+    title: "A Big-Headed Ant Trail on the Wall",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#8b8997", w: 720, h: 1280, dur: "0:29"
@@ -1388,7 +1413,7 @@ const REELS = [
     id: "m-131-bugsy-bugsy-dec-09-a-one-way-door-for-rats",
     category: "social",
     client: "Bugsy Pest Control",
-    title: "Dec 09: A One Way Door For Rats",
+    title: "A One-Way Door for Rats",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#9b9389", w: 720, h: 1280, dur: "0:30"
@@ -1397,7 +1422,7 @@ const REELS = [
     id: "m-179-coffee-with-kelly-2-edits-1",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Coffee with Kelly reel 2",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#c01a58", w: 720, h: 1280, dur: "1:13"
@@ -1406,7 +1431,7 @@ const REELS = [
     id: "m-181-coffee-with-kelly-cwk-ep-1-5-cam-a-take-2",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Coffee with Kelly reel 4",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#362b26", w: 1280, h: 720, dur: "5:07"
@@ -1415,7 +1440,7 @@ const REELS = [
     id: "m-184-coffee-with-kelly-cwk-ep-1-5-cam-a",
     category: "podcast",
     client: "Coffee with Kelly",
-    title: "Coffee with Kelly reel 5 (excerpt)",
+    title: "Reel 3 (excerpt)",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#352a25", w: 1280, h: 720, dur: "1:30"
@@ -1424,7 +1449,7 @@ const REELS = [
     id: "m-187-mole-mole-reel-3-mole-to-the-table-9x16",
     category: "social",
     client: "Mole",
-    title: "Reel 3 to the Table",
+    title: "Molé to the Table",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#e0720c", w: 720, h: 1280, dur: "0:30"
@@ -1433,7 +1458,7 @@ const REELS = [
     id: "m-188-mole-mole-reel-1-behind-the-flavor-9x16",
     category: "social",
     client: "Mole",
-    title: "Reel 1 Behind the Flavor",
+    title: "Behind the Flavor",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a35008", w: 720, h: 1280, dur: "0:30"
@@ -1442,7 +1467,7 @@ const REELS = [
     id: "m-189-mole-mole-reel-06-v3",
     category: "social",
     client: "Mole",
-    title: "Mole reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#6b4c33", w: 720, h: 1280, dur: "0:21"
@@ -1451,7 +1476,7 @@ const REELS = [
     id: "m-190-mole-mole-reel-05-v3",
     category: "social",
     client: "Mole",
-    title: "Mole reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#966f15", w: 720, h: 1280, dur: "0:21"
@@ -1460,7 +1485,7 @@ const REELS = [
     id: "m-191-mole-mole-reel-04-v3",
     category: "social",
     client: "Mole",
-    title: "Mole reel 3",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a55237", w: 720, h: 1280, dur: "0:20"
@@ -1469,7 +1494,7 @@ const REELS = [
     id: "m-192-mole-mole-reel-01-v3",
     category: "social",
     client: "Mole",
-    title: "Mole reel 4",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#b47a45", w: 720, h: 1280, dur: "0:21"
@@ -1487,7 +1512,7 @@ const REELS = [
     id: "m-194-mole-mole-bar-reel-v3-polished-9x16",
     category: "social",
     client: "Mole",
-    title: "Mole reel 5",
+    title: "Reel 5",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a55d36", w: 720, h: 1280, dur: "0:30"
@@ -1496,7 +1521,7 @@ const REELS = [
     id: "m-195-mole-mole-bar-reel-v2-steady-sharp-9x16",
     category: "social",
     client: "Mole",
-    title: "Bar Reel (steady + Sharp",
+    title: "Shaken, Not Rushed",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#b66b2b", w: 720, h: 1280, dur: "0:30"
@@ -1505,7 +1530,7 @@ const REELS = [
     id: "m-196-mole-mole-bar-reel-remotion-9x16",
     category: "social",
     client: "Mole",
-    title: "Mole reel 6",
+    title: "Reel 6",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#cb8337", w: 720, h: 1280, dur: "0:30"
@@ -1514,7 +1539,7 @@ const REELS = [
     id: "m-197-mole-mole-reel-2-good-drinks-brighter-nights-9x16",
     category: "social",
     client: "Mole",
-    title: "Reel 2 Good Drinks Brighter Nights",
+    title: "Good Drinks, Brighter Nights",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#d0931c", w: 720, h: 1280, dur: "0:13"
@@ -1523,7 +1548,7 @@ const REELS = [
     id: "m-199-mole-mole-food-reel-v3-2d-menu-example-edit-9x16",
     category: "social",
     client: "Mole",
-    title: "Food Reel 2d Menu (Example",
+    title: "The Menu",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a45c14", w: 720, h: 1280, dur: "0:30"
@@ -1532,7 +1557,7 @@ const REELS = [
     id: "m-228-dr-jiveh-detail-2-confidence-phone-vertical-new",
     category: "social",
     client: "Dr. Jiveh",
-    title: "Dr. Jiveh reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#615d60", w: 720, h: 1280, dur: "0:52"
@@ -1541,7 +1566,7 @@ const REELS = [
     id: "m-229-dr-jiveh-detail-4-office-culture-phone-vertical-new",
     category: "social",
     client: "Dr. Jiveh",
-    title: "4 Office Culture",
+    title: "Office Culture",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#754552", w: 720, h: 1280, dur: "1:04"
@@ -1550,7 +1575,7 @@ const REELS = [
     id: "m-230-dr-jiveh-detail-3-plans-change-phone-vertical-new",
     category: "social",
     client: "Dr. Jiveh",
-    title: "3 Plans Change",
+    title: "Plans Change",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#483f41", w: 720, h: 1280, dur: "0:53"
@@ -1559,7 +1584,7 @@ const REELS = [
     id: "m-231-dr-jiveh-detail-r4-w-b10",
     category: "social",
     client: "Dr. Jiveh",
-    title: "Dr. Jiveh reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#504e5d", w: 1280, h: 720, dur: "1:04"
@@ -1568,7 +1593,7 @@ const REELS = [
     id: "m-232-dr-jiveh-detail-r2-w-b8",
     category: "social",
     client: "Dr. Jiveh",
-    title: "Dr. Jiveh reel 3",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#594b49", w: 1280, h: 720, dur: "0:52"
@@ -1577,7 +1602,7 @@ const REELS = [
     id: "m-233-dr-jiveh-detail-r3-w-b6",
     category: "social",
     client: "Dr. Jiveh",
-    title: "Dr. Jiveh reel 4",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#423e40", w: 1280, h: 720, dur: "0:53"
@@ -1586,7 +1611,7 @@ const REELS = [
     id: "m-236-literacy-coalition-litco-brandstory-v02",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Litco Brandstory",
+    title: "Brand Story",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#7f675a", w: 1280, h: 720, dur: "2:52"
@@ -1595,7 +1620,7 @@ const REELS = [
     id: "m-237-literacy-coalition-fairways-golf-reel-3-v04",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Fairways Golf Reel 3",
+    title: "Fairways for Literacy",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#67ac56", w: 720, h: 1280, dur: "0:44"
@@ -1604,7 +1629,7 @@ const REELS = [
     id: "m-239-literacy-coalition-early-literacy-reel-5-v02",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Literacy Coalition reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#ab8e60", w: 720, h: 1280, dur: "0:39"
@@ -1613,7 +1638,7 @@ const REELS = [
     id: "m-240-literacy-coalition-americorps-reel-2-v02",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Literacy Coalition reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#84353a", w: 720, h: 1280, dur: "0:41"
@@ -1622,7 +1647,7 @@ const REELS = [
     id: "m-241-literacy-coalition-read-with-me-reel-six",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Read with Me Reel Six",
+    title: "Read With Me",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#4a3d46", w: 720, h: 1280, dur: "0:40"
@@ -1631,7 +1656,7 @@ const REELS = [
     id: "m-243-literacy-coalition-building-better-readers-reel-1",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Building Better Readers Reel 1",
+    title: "Building Better Readers",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#919b92", w: 720, h: 1280, dur: "0:55"
@@ -1640,7 +1665,7 @@ const REELS = [
     id: "m-244-literacy-coalition-for-cap",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Literacy Coalition reel 4",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#5f3abe", w: 1280, h: 720, dur: "0:32"
@@ -1649,7 +1674,7 @@ const REELS = [
     id: "m-245-literacy-coalition-litco-brandstory-statistics-v02",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Litco Brandstory Statistics",
+    title: "Brand Story: Why Literacy",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#5c5a59", w: 1280, h: 720, dur: "3:15"
@@ -1658,7 +1683,7 @@ const REELS = [
     id: "m-247-literacy-coalition-for-cap3",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Literacy Coalition reel 5",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#5e37b6", w: 1280, h: 720, dur: "0:14"
@@ -1667,7 +1692,7 @@ const REELS = [
     id: "m-248-literacy-coalition-for-cap1",
     category: "nonprofit",
     client: "Literacy Coalition",
-    title: "Literacy Coalition reel 6",
+    title: "Reel 5",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#786c5f", w: 1280, h: 720, dur: "0:12"
@@ -1676,7 +1701,7 @@ const REELS = [
     id: "m-259-wellington-bay-mod-8-1-final-fix",
     category: "corporate",
     client: "Wellington Bay",
-    title: "Wellington Bay reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#494349", w: 1280, h: 720, dur: "2:44"
@@ -1685,7 +1710,7 @@ const REELS = [
     id: "m-261-wellington-bay-mod-0-1-finl",
     category: "corporate",
     client: "Wellington Bay",
-    title: "Wellington Bay reel 3",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#50494b", w: 1280, h: 720, dur: "4:33"
@@ -1694,7 +1719,7 @@ const REELS = [
     id: "m-266-wellington-bay-tht-promorev",
     category: "corporate",
     client: "Wellington Bay",
-    title: "Tht PROMOrev",
+    title: "Course Promo",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#907270", w: 720, h: 1280, dur: "0:28"
@@ -1703,7 +1728,7 @@ const REELS = [
     id: "m-267-wellington-bay-promo-reel",
     category: "corporate",
     client: "Wellington Bay",
-    title: "Wellington Bay reel 5",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#947672", w: 720, h: 1280, dur: "0:34"
@@ -1712,7 +1737,7 @@ const REELS = [
     id: "m-271-wellington-bay-module-2-2-choosing-the-right-credit-card",
     category: "corporate",
     client: "Wellington Bay",
-    title: "Module 2.2 Choosing the Right Credit Card (2)",
+    title: "Choosing the Right Credit Card",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#8c6a5d", w: 1280, h: 720, dur: "3:58"
@@ -1721,7 +1746,7 @@ const REELS = [
     id: "m-276-wellington-bay-module-2-1-what-you-need-to-know-about-credit",
     category: "corporate",
     client: "Wellington Bay",
-    title: "Module 2.1 What You Need to Know About Credit Cards",
+    title: "What You Need to Know About Credit Cards",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#8c695d", w: 1280, h: 720, dur: "3:54"
@@ -1730,7 +1755,7 @@ const REELS = [
     id: "m-277-hona-2026-hona-2026-recap-final-v6c-4k",
     category: "nonprofit",
     client: "HONA Awards",
-    title: "HONA Awards reel 1",
+    title: "Awards Night Recap",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#817a73", w: 1280, h: 720, dur: "1:36"
@@ -1775,7 +1800,7 @@ const REELS = [
     id: "m-282-hona-2026-pcs-foundation-nominee",
     category: "nonprofit",
     client: "HONA Awards",
-    title: "Pcs Foundation Nominee",
+    title: "PCS Foundation Nominee",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#a26856", w: 1280, h: 720, dur: "1:16"
@@ -1784,7 +1809,7 @@ const REELS = [
     id: "m-283-hona-2026-cpsfl-nominee",
     category: "nonprofit",
     client: "HONA Awards",
-    title: "Cpsfl Nominee",
+    title: "CPSFL Nominee",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#9f7760", w: 1280, h: 720, dur: "0:47"
@@ -1820,7 +1845,7 @@ const REELS = [
     id: "m-296-insight-interview-8-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education Reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#7a744d", w: 1280, h: 720, dur: "0:28"
@@ -1829,7 +1854,7 @@ const REELS = [
     id: "m-297-insight-interview-7-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education Reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#6d5d41", w: 1280, h: 720, dur: "0:56"
@@ -1838,7 +1863,7 @@ const REELS = [
     id: "m-298-insight-interview-6-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education Reel 3",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#605c3b", w: 1280, h: 720, dur: "2:36"
@@ -1847,7 +1872,7 @@ const REELS = [
     id: "m-299-insight-interview-4-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education Reel 4",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#6e7949", w: 1280, h: 720, dur: "1:48"
@@ -1856,7 +1881,7 @@ const REELS = [
     id: "m-300-insight-interview-3-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education Reel 5",
+    title: "Reel 5",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#696b43", w: 1280, h: 720, dur: "2:32"
@@ -1865,7 +1890,7 @@ const REELS = [
     id: "m-301-insight-interview-2-export",
     category: "interviews",
     client: "inSIGHT Education",
-    title: "inSIGHT Education Reel 6",
+    title: "Reel 6",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#74774a", w: 1280, h: 720, dur: "0:45"
@@ -1874,7 +1899,7 @@ const REELS = [
     id: "m-328-pbcmss-sbrit-reel-2-education-without-judgment-final",
     category: "nonprofit",
     client: "PBCMSS",
-    title: "Reel 2 Education Without Judgment",
+    title: "Education Without Judgment",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#889fad", w: 720, h: 1280, dur: "1:00"
@@ -1883,7 +1908,7 @@ const REELS = [
     id: "m-329-pbcmss-sbrit-reel-1-schools-can-help-final",
     category: "nonprofit",
     client: "PBCMSS",
-    title: "Reel 1 Schools Can Help",
+    title: "Schools Can Help",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#8b9d99", w: 720, h: 1280, dur: "0:44"
@@ -1892,7 +1917,7 @@ const REELS = [
     id: "m-330-pbcmss-sbrit-reel-3-training-lowers-stigma",
     category: "nonprofit",
     client: "PBCMSS",
-    title: "Reel 3 Training Lowers Stigma (2)",
+    title: "Training Lowers Stigma",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#093855", w: 720, h: 1280, dur: "0:39"
@@ -1901,7 +1926,7 @@ const REELS = [
     id: "m-331-pbcmss-sbrit-reel-2-stigma-starts-at-the-front-desk",
     category: "nonprofit",
     client: "PBCMSS",
-    title: "Reel 2 Stigma Starts At The Front Desk (2)",
+    title: "Stigma Starts at the Front Desk",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#768782", w: 720, h: 1280, dur: "0:46"
@@ -1910,7 +1935,7 @@ const REELS = [
     id: "m-332-pbcmss-sbrit-reel-1-stigma-is-measurable",
     category: "nonprofit",
     client: "PBCMSS",
-    title: "Reel 1 Stigma Is Measurable (2)",
+    title: "Stigma Is Measurable",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#0453f5", w: 720, h: 1280, dur: "0:44"
@@ -1919,7 +1944,7 @@ const REELS = [
     id: "m-333-pbcmss-sbrit-reel-3-fear-of-the-unknown",
     category: "nonprofit",
     client: "PBCMSS",
-    title: "Reel 3 Fear Of The Unknown (2)",
+    title: "Fear of the Unknown",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#0c63f4", w: 720, h: 1280, dur: "0:52"
@@ -1928,7 +1953,7 @@ const REELS = [
     id: "m-336-we-just-met-2",
     category: "podcast",
     client: "We Just Met",
-    title: "We Just Met reel 1",
+    title: "Reel",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "portrait", accent: "#7d583d", w: 720, h: 1280, dur: "0:45"
@@ -1937,7 +1962,7 @@ const REELS = [
     id: "m-352-dr-ann-10",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a37459", w: 720, h: 1280, dur: "0:36"
@@ -1946,7 +1971,7 @@ const REELS = [
     id: "m-353-dr-ann-9",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a2745b", w: 720, h: 1280, dur: "0:42"
@@ -1955,7 +1980,7 @@ const REELS = [
     id: "m-355-dr-ann-7",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 4",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#af8168", w: 720, h: 1280, dur: "0:31"
@@ -1964,7 +1989,7 @@ const REELS = [
     id: "m-356-dr-ann-6",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 5",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#aa7e65", w: 720, h: 1280, dur: "0:54"
@@ -1973,7 +1998,7 @@ const REELS = [
     id: "m-357-dr-ann-5",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 6",
+    title: "Reel 5",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a07258", w: 720, h: 1280, dur: "1:01"
@@ -1982,7 +2007,7 @@ const REELS = [
     id: "m-358-dr-ann-4",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 7",
+    title: "Reel 6",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#9c715a", w: 720, h: 1280, dur: "1:06"
@@ -1991,7 +2016,7 @@ const REELS = [
     id: "m-359-dr-ann-3",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 8",
+    title: "Reel 7",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a1745b", w: 720, h: 1280, dur: "1:25"
@@ -2000,7 +2025,7 @@ const REELS = [
     id: "m-361-dr-ann-1",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 10",
+    title: "Reel 8",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a3765b", w: 720, h: 1280, dur: "0:49"
@@ -2009,7 +2034,7 @@ const REELS = [
     id: "m-362-dr-ann-04",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 11",
+    title: "Reel 9",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#966c60", w: 720, h: 1280, dur: "0:24"
@@ -2018,7 +2043,7 @@ const REELS = [
     id: "m-363-dr-ann-03",
     category: "social",
     client: "Dr. Ann",
-    title: "Dr. Ann reel 12",
+    title: "Reel 10",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a66b58", w: 720, h: 1280, dur: "0:23"
@@ -2045,7 +2070,7 @@ const REELS = [
     id: "m-368-cattle-car-vid-bear-witness-v3d-hope-1080p",
     category: "nonprofit",
     client: "Cattle Car Project",
-    title: "Bear Witness Hope",
+    title: "Bear Witness: Hope",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#42424b", w: 1280, h: 720, dur: "3:52"
@@ -2054,7 +2079,7 @@ const REELS = [
     id: "m-375-ceo-discovery-for-cap-3",
     category: "corporate",
     client: "CEO Discovery",
-    title: "CEO Discovery reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#48363f", w: 1280, h: 720, dur: "0:37"
@@ -2063,7 +2088,7 @@ const REELS = [
     id: "m-377-ceo-discovery-for-cap",
     category: "corporate",
     client: "CEO Discovery",
-    title: "CEO Discovery reel 3",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#9f7b75", w: 1280, h: 720, dur: "0:38"
@@ -2072,7 +2097,7 @@ const REELS = [
     id: "m-378-ceo-discovery-option-2-v03",
     category: "corporate",
     client: "CEO Discovery",
-    title: "CEO Discovery reel 4",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a56f5c", w: 720, h: 1280, dur: "1:19"
@@ -2081,7 +2106,7 @@ const REELS = [
     id: "m-379-ceo-discovery-option-1-v03",
     category: "corporate",
     client: "CEO Discovery",
-    title: "CEO Discovery reel 5",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#715356", w: 1280, h: 720, dur: "0:34"
@@ -2090,7 +2115,7 @@ const REELS = [
     id: "m-380-ceo-discovery-why-employed-executives-join-ceod-fix",
     category: "corporate",
     client: "CEO Discovery",
-    title: "Why Employed Executives Join Ceod",
+    title: "Why Employed Executives Join CEOD",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#403940", w: 1280, h: 720, dur: "0:49"
@@ -2108,7 +2133,7 @@ const REELS = [
     id: "m-386-whole-you-before-two-wybt-promo-1-v02",
     category: "social",
     client: "WYBT",
-    title: "WYBT reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#903e66", w: 1280, h: 720, dur: "2:12"
@@ -2117,7 +2142,7 @@ const REELS = [
     id: "m-387-whole-you-before-two-promo-4-v1",
     category: "social",
     client: "WYBT",
-    title: "WYBT reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#765b5e", w: 1280, h: 720, dur: "2:04"
@@ -2126,7 +2151,7 @@ const REELS = [
     id: "m-388-whole-you-before-two-wybt-promo-4",
     category: "social",
     client: "WYBT",
-    title: "WYBT reel 3",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#ab5d66", w: 1280, h: 720, dur: "0:50"
@@ -2135,7 +2160,7 @@ const REELS = [
     id: "m-389-whole-you-before-two-promo-2-35-sec-v1",
     category: "social",
     client: "WYBT",
-    title: "Promo 2 35 Sec",
+    title: "Promo",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#7c6469", w: 1280, h: 720, dur: "0:36"
@@ -2144,7 +2169,7 @@ const REELS = [
     id: "m-390-whole-you-before-two-week-8",
     category: "social",
     client: "WYBT",
-    title: "WYBT reel 4",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#7f6769", w: 1280, h: 720, dur: "0:52"
@@ -2153,7 +2178,7 @@ const REELS = [
     id: "m-400-dr-shaw-reels-14-rev",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#6e4c51", w: 720, h: 1280, dur: "0:30"
@@ -2162,7 +2187,7 @@ const REELS = [
     id: "m-402-dr-shaw-reels-13",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 3",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#6d4c52", w: 720, h: 1280, dur: "1:16"
@@ -2171,7 +2196,7 @@ const REELS = [
     id: "m-404-dr-shaw-reels-11",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 5",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#694b50", w: 720, h: 1280, dur: "0:46"
@@ -2180,7 +2205,7 @@ const REELS = [
     id: "m-409-dr-shaw-reels-3",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 10",
+    title: "Reel 4",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#64474d", w: 720, h: 1280, dur: "0:50"
@@ -2189,7 +2214,7 @@ const REELS = [
     id: "m-410-dr-shaw-reels-2",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 11",
+    title: "Reel 5",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#704e53", w: 720, h: 1280, dur: "0:55"
@@ -2198,7 +2223,7 @@ const REELS = [
     id: "m-411-dr-shaw-reels-1",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 12",
+    title: "Reel 6",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#65464a", w: 720, h: 1280, dur: "1:12"
@@ -2207,7 +2232,7 @@ const REELS = [
     id: "m-412-dr-shaw-15",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 13",
+    title: "Reel 7",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "portrait", accent: "#a78287", w: 720, h: 1280, dur: "0:27"
@@ -2216,7 +2241,7 @@ const REELS = [
     id: "m-413-dr-shaw-11",
     category: "social",
     client: "Dr. Shaw",
-    title: "Dr. Shaw reel 14",
+    title: "Reel 8",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "portrait", accent: "#a98387", w: 720, h: 1280, dur: "1:25"
@@ -2225,7 +2250,7 @@ const REELS = [
     id: "m-421-yvania-yvania-module9-1080p-final",
     category: "corporate",
     client: "Yvania",
-    title: "Yvania reel 1 (excerpt)",
+    title: "Excerpt",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#60514b", w: 1280, h: 720, dur: "1:30"
@@ -2234,7 +2259,7 @@ const REELS = [
     id: "m-440-childrens-services-council-csc-ep-2-revised",
     category: "podcast",
     client: "Children's Services Council",
-    title: "Children's Services Council reel 1 (excerpt)",
+    title: "Reel 1 (excerpt)",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#683f3d", w: 1280, h: 720, dur: "1:30"
@@ -2243,7 +2268,7 @@ const REELS = [
     id: "m-442-childrens-services-council-csc-ep-2",
     category: "podcast",
     client: "Children's Services Council",
-    title: "Children's Services Council reel 3 (excerpt)",
+    title: "Reel 2 (excerpt)",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#8e8583", w: 1280, h: 720, dur: "1:30"
@@ -2252,7 +2277,7 @@ const REELS = [
     id: "m-447-people-of-purpose-wims-2026-recap-v2",
     category: "nonprofit",
     client: "People of Purpose",
-    title: "People of Purpose reel 3",
+    title: "Reel",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#a8a694", w: 1280, h: 720, dur: "1:24"
@@ -2261,7 +2286,7 @@ const REELS = [
     id: "m-448-people-of-purpose-pop-mute-slideshow-video",
     category: "nonprofit",
     client: "People of Purpose",
-    title: "Pop Mute Slideshow Video (excerpt)",
+    title: "Pop Mute Slideshow (excerpt)",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#7f6353", w: 1280, h: 720, dur: "1:30"
@@ -2279,7 +2304,7 @@ const REELS = [
     id: "m-453-cch-crib-donation-video-cch-crib-donation",
     category: "nonprofit",
     client: "Clinics Can Help",
-    title: "CCH Crib Donation",
+    title: "Crib Donation Day",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#82837b", w: 1280, h: 720, dur: "1:26"
@@ -2288,7 +2313,7 @@ const REELS = [
     id: "m-455-365-wellness-reel-6-walk-in-edits",
     category: "social",
     client: "365 Wellness",
-    title: "365 Wellness reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "portrait", accent: "#565a74", w: 720, h: 1280, dur: "0:28"
@@ -2297,7 +2322,7 @@ const REELS = [
     id: "m-458-365-wellness-reel-4-captioned",
     category: "social",
     client: "365 Wellness",
-    title: "365 Wellness reel 4",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "portrait", accent: "#9f765e", w: 720, h: 1280, dur: "1:14"
@@ -2306,7 +2331,7 @@ const REELS = [
     id: "m-459-365-wellness-reel-1-captioned",
     category: "social",
     client: "365 Wellness",
-    title: "365 Wellness reel 5",
+    title: "Reel 3",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "portrait", accent: "#9a654e", w: 720, h: 1280, dur: "0:58"
@@ -2315,7 +2340,7 @@ const REELS = [
     id: "m-462-alz-recap-alz-recap-v3-master-1080p",
     category: "nonprofit",
     client: "Alzheimer's Walk",
-    title: "ALZ Recap (2)",
+    title: "Walk to End Alzheimer's: Recap",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#825a76", w: 1280, h: 720, dur: "0:35"
@@ -2324,7 +2349,7 @@ const REELS = [
     id: "m-463-alz-recap-alz-recap-v1-1080p",
     category: "nonprofit",
     client: "Alzheimer's Walk",
-    title: "ALZ Recap (3)",
+    title: "Walk to End Alzheimer's: Second Cut",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#421d24", w: 1280, h: 720, dur: "0:40"
@@ -2333,7 +2358,7 @@ const REELS = [
     id: "m-464-michele-poole-finishing-drag-show-final-part-3-of-3",
     category: "nonprofit",
     client: "Michele Poole",
-    title: "Drag Show Part 3 of 3 (excerpt)",
+    title: "Drag Show, Part 3 (excerpt)",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#6d4739", w: 480, h: 270, dur: "1:30"
@@ -2342,7 +2367,7 @@ const REELS = [
     id: "m-465-michele-poole-finishing-drag-show-final-part-2-of-3",
     category: "nonprofit",
     client: "Michele Poole",
-    title: "Drag Show Part 2 of 3 (excerpt)",
+    title: "Drag Show, Part 2 (excerpt)",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#775a56", w: 480, h: 270, dur: "1:30"
@@ -2351,7 +2376,7 @@ const REELS = [
     id: "m-466-michele-poole-finishing-drag-show-final-part-1-of-3",
     category: "nonprofit",
     client: "Michele Poole",
-    title: "Drag Show Part 1 of 3 (excerpt)",
+    title: "Drag Show, Part 1 (excerpt)",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#70533d", w: 480, h: 270, dur: "1:30"
@@ -2360,7 +2385,7 @@ const REELS = [
     id: "m-467-sparked-jenel-for-parents-60sec-v01",
     category: "corporate",
     client: "Sparked",
-    title: "For Parents 60sec",
+    title: "Campaign Spot: For Parents",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#5c6453", w: 1280, h: 720, dur: "1:24"
@@ -2378,7 +2403,7 @@ const REELS = [
     id: "m-469-sparked-jenel-example-2",
     category: "corporate",
     client: "Sparked",
-    title: "Sparked reel 1",
+    title: "Campaign Spot: Simple",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#9f7760", w: 1280, h: 720, dur: "0:13"
@@ -2387,7 +2412,7 @@ const REELS = [
     id: "m-470-clinics-can-help-cch-golf-reel-2",
     category: "nonprofit",
     client: "Clinics Can Help",
-    title: "CCH Golf Reel 2",
+    title: "Golf Tournament",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "portrait", accent: "#845c47", w: 720, h: 1280, dur: "0:32"
@@ -2405,7 +2430,7 @@ const REELS = [
     id: "m-472-clinics-can-help-cch-cribs-2026-v3",
     category: "nonprofit",
     client: "Clinics Can Help",
-    title: "CCH Cribs",
+    title: "Cribs for Families",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#9c9282", w: 1280, h: 720, dur: "2:36"
@@ -2414,7 +2439,7 @@ const REELS = [
     id: "m-482-60-secs-samiyah-5",
     category: "interviews",
     client: "60 Seconds",
-    title: "60 Seconds reel 1",
+    title: "Reel 1",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#cc3437", w: 720, h: 1280, dur: "0:30"
@@ -2423,7 +2448,7 @@ const REELS = [
     id: "m-483-60-secs-suzanne-spencer-ed-d-4",
     category: "interviews",
     client: "60 Seconds",
-    title: "60 Seconds reel 2",
+    title: "Reel 2",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a77b69", w: 720, h: 1280, dur: "0:30"
@@ -2432,7 +2457,7 @@ const REELS = [
     id: "m-484-60-secs-lara-pinheiro-3",
     category: "interviews",
     client: "60 Seconds",
-    title: "Lara Pinheiro 3",
+    title: "Lara Pinheiro",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#7a646a", w: 720, h: 1280, dur: "0:31"
@@ -2441,7 +2466,7 @@ const REELS = [
     id: "m-485-60-secs-kayla-irby-1",
     category: "interviews",
     client: "60 Seconds",
-    title: "Kayla Irby 1",
+    title: "Kayla Irby",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#a97861", w: 720, h: 1280, dur: "0:28"
@@ -2450,7 +2475,7 @@ const REELS = [
     id: "m-486-60-secs-teresa-bairos-2",
     category: "interviews",
     client: "60 Seconds",
-    title: "Teresa Bairos 2",
+    title: "Teresa Bairos",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "portrait", accent: "#ea616d", w: 720, h: 1280, dur: "0:24"
@@ -2459,7 +2484,7 @@ const REELS = [
     id: "m-490-promisefund-beginning-speeches",
     category: "nonprofit",
     client: "Promisefund",
-    title: "Beginning Speeches",
+    title: "Opening Speeches",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#5f4450", w: 1280, h: 720, dur: "2:44"
@@ -2477,7 +2502,7 @@ const REELS = [
     id: "m-492-childrens-harbor-harbor-classic-v1",
     category: "nonprofit",
     client: "Children's Harbor",
-    title: "Children's Harbor reel 1",
+    title: "Harbor Classic: Full Recap",
     blurb: "",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#6a918f", w: 1280, h: 720, dur: "2:45"
@@ -2486,7 +2511,7 @@ const REELS = [
     id: "m-495-faby-diallo-0224-2",
     category: "social",
     client: "Faby Diallo",
-    title: "Faby Diallo reel 1 (excerpt)",
+    title: "Excerpt",
     blurb: "Excerpt from a longer piece.",
     role: "Edit", year: "2025",
     orientation: "landscape", accent: "#4f5661", w: 1280, h: 720, dur: "1:30"
@@ -2495,7 +2520,7 @@ const REELS = [
     id: "m-497-cch-hot-day-crib-cch-crib-2",
     category: "nonprofit",
     client: "Clinics Can Help",
-    title: "CCH Crib 2",
+    title: "Crib Delivery",
     blurb: "",
     role: "Edit", year: "2026",
     orientation: "landscape", accent: "#736e7a", w: 1280, h: 720, dur: "0:57"

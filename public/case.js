@@ -11,7 +11,8 @@
   if (grid) {
     const names = grid.dataset.clients.split("|");
     const list = REELS.filter((r) => names.includes(r.client));
-    grid.innerHTML = `<ul class="wgrid">${list.map(cardHTML).join("")}</ul>`;
+    grid.innerHTML = gridHTML(list.map(cardHTML));
+    packGrid(grid);
     wirePieces(grid, ".wc-btn[data-id]", pieceById);
   }
 
