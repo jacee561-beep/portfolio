@@ -236,6 +236,7 @@ button:hover .play, button:focus-visible .play, a:hover .play { opacity: 1; }
 .wc-btn:hover .wc-t { color: var(--accent); }
 .wc-did { display: block; margin-top: 4px; font-size: 0.9375rem; color: var(--muted); line-height: 1.45; }
 .wc-url { color: var(--accent); }
+.more-wrap[hidden] { display: none; }
 .more-wrap { display: flex; justify-content: center; margin-top: 48px; }
 .more-btn { background: none; border: 1px solid var(--ink); border-radius: 4px; padding: 10px 20px; cursor: pointer; font-size: 1rem; }
 .more-btn:hover { background: var(--ink); color: var(--bg); }
